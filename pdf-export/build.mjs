@@ -35,11 +35,17 @@ const problems = await page.evaluate(() => {
     const limit = box.bottom - 44; // keep clear of the folio
     sheet.querySelectorAll(".sheet-body *").forEach((el) => {
       const r = el.getBoundingClientRect();
-      if (!r.width || !r.height) return;
+      if (!r.width || !r.height || el.closest(".bleed")) return;
       if (r.bottom > limit + 1 || r.right > box.right - 40 + 1) {
         const txt = (el.textContent || el.getAttribute("src") || "").trim().slice(0, 50);
         out.push(`page ${i + 1}: <${el.tagName.toLowerCase()} class="${el.className}"> overflows (bottom ${Math.round(r.bottom - box.top)}, right ${Math.round(r.right - box.left)}) "${txt}"`);
       }
+    });
+    // Word economy: no text block over 40 words (script lines and the contents page excepted)
+    sheet.querySelectorAll(".sheet-body p, .sheet-body blockquote, .sheet-body li").forEach((el) => {
+      if (el.closest(".sp-line, .bp-cell")) return;
+      const n = el.textContent.trim().split(/\s+/).length;
+      if (n > 40) out.push(`page ${i + 1}: long text block (${n} words) "${el.textContent.trim().slice(0, 40)}"`);
     });
     // Text clipped inside its own box
     sheet.querySelectorAll("p, li, dd, td, th, h1, h2, h3").forEach((el) => {

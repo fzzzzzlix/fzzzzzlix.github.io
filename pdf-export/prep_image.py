@@ -2,7 +2,8 @@
 
 usage: prep_image.py SRC OUT CSS_W CSS_H FIT
   CSS_W/CSS_H are the slot size in CSS px (96 px = 1 in). CSS_H may be 0 (auto).
-  FIT is cover (crop to the slot) or contain (fit inside it).
+  FIT is cover (crop to the slot), contain (fit inside it), or pad (fit inside it,
+  then fill the rest of the slot with the image's own edge colour, so it can bleed).
 Prints the final CSS width and height of the placed image.
 """
 import sys
@@ -28,8 +29,17 @@ else:
     if ch > 0 and fh > ch:
         fh = ch; fw = ch * r
 pw, ph = round(fw * SCALE), round(fh * SCALE)
-if pw < im.size[0]:
+if pw < im.size[0] or (fit == "pad" and ch > 0):
     im = im.resize((pw, ph), Image.LANCZOS)
+if fit == "pad" and ch > 0:
+    rgb = im.convert("RGB"); W, H = rgb.size
+    edge = [rgb.getpixel((x, y)) for x in range(0, W, max(1, W // 40)) for y in (0, H - 1)]
+    edge += [rgb.getpixel((x, y)) for y in range(0, H, max(1, H // 40)) for x in (0, W - 1)]
+    fill = tuple(sorted(c[i] for c in edge)[len(edge) // 2] for i in range(3))
+    canvas = Image.new("RGB", (round(cw * SCALE), round(ch * SCALE)), fill)
+    canvas.paste(rgb, ((canvas.width - W) // 2, (canvas.height - H) // 2))
+    im = canvas.convert("RGBA") if out.endswith(".png") else canvas
+    fw, fh = cw, ch
 if out.endswith(".png"):
     im.save(out, optimize=True)
 else:
