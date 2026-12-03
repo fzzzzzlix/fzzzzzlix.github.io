@@ -55,6 +55,8 @@ print(f"wrote {out}: {doc.page_count} pages, {os.path.getsize(out) / 1048576:.1f
 
 # 4. Previews
 prev = os.path.join(HERE, "previews")
+import shutil
+shutil.rmtree(prev, ignore_errors=True)
 os.makedirs(prev, exist_ok=True)
 for pno in range(doc.page_count):
     doc[pno].get_pixmap(dpi=72).save(os.path.join(prev, f"page-{pno + 1:02d}.png"))

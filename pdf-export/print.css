@@ -234,3 +234,109 @@ table.shooting td:nth-child(3) { width: 36%; color: var(--ink-muted); }
 .meta + .step, .meta + p { margin-top: 18px; }
 .contents { margin-top: 0; }
 .contents .toc li.chap a { padding-top: 5px; }
+
+/* ---- Seam hero: the first page of every project ---- */
+.surface-seam { background: var(--bone); color: var(--ink); --fg-muted: var(--ink-muted); --accent: var(--wine); }
+.surface-seam::before { content: ""; position: absolute; left: 0; top: 48px; bottom: 0; width: 620px; background: var(--wine); }
+.surface-seam .folio span:first-child { color: var(--bone-muted); }
+.seam-hero { position: absolute; inset: 0; }
+.seam-left { position: absolute; left: 0; top: 0; width: 500px; color: var(--bone); }
+.seam-chapter { font-size: var(--fs-note); font-style: italic; color: var(--silver); margin-bottom: 10px; }
+.seam-left h1 { color: var(--bone); font-size: 44px; margin-bottom: 10px; }
+.seam-role { font-size: var(--fs-lead); line-height: 1.35; color: var(--bone-muted); }
+.seam-media { position: absolute; right: 548px; bottom: 0; display: flex; justify-content: flex-end; }
+.seam-media img { display: block; }
+.seam-right { position: absolute; left: 660px; right: 0; top: 0; }
+.seam-right .logline { font-size: 20px; margin-bottom: 12px; }
+.seam-right .stats { margin: 10px 0; }
+.seam-right .stats b { font-size: 28px; }
+.small-body, .seam-right p.small-body { font-size: var(--fs-note); line-height: 1.42; text-align: justify; hyphens: auto; }
+.seam-right .step { margin-top: 12px; }
+.pull.small { font-size: var(--fs-note); font-style: italic; color: var(--wine); }
+
+/* ---- Core skills ---- */
+.skills { gap: 44px; margin-top: 22px; }
+.skills .tier { font-size: var(--fs-label); font-weight: 600; color: var(--wine); margin-bottom: 8px; }
+.skills h2 { font-size: 26px; margin: 12px 0 8px; }
+.skills p { font-size: var(--fs-body); line-height: 1.5; }
+.skills .lead-tier { background: var(--wine); color: var(--bone); padding: 22px 24px 26px; margin: -22px 0 0 -24px; }
+.skills .lead-tier h2 { color: var(--bone); }
+.skills .lead-tier .tier { color: var(--silver); }
+.skills .see { font-size: var(--fs-note); margin-top: 18px; color: var(--fg-muted); }
+.skills .lead-tier .see { color: var(--bone-muted); }
+.skills .see a { color: var(--wine); }
+.skills .lead-tier .see a { color: var(--bone); }
+.skills .see span { font-size: var(--fs-label); }
+
+/* ---- Merged pages ---- */
+.swv-merge { grid-template-columns: 480px 1fr; gap: 32px; }
+.swv-merge table.data { font-size: 13px; }
+.swv-merge table.data th, .swv-merge table.data td { padding: 5px 8px 5px 0; }
+.swv-merge h3 { font-size: 16px; margin: 12px 0 2px; }
+.frame-line { font-size: var(--fs-note); margin-bottom: 6px; }
+.frame-line b { color: var(--wine); font-weight: 600; margin-right: 6px; }
+.swv-merge .script-sheet { font-size: 13.5px; }
+.swv-merge .script-sheet h2 { font-size: 22px; }
+.acts h3 { font-size: 15.5px; margin: 6px 0 0; }
+.acts .tag { margin: 0 0 3px; }
+.acts .beat { font-size: 12.5px; line-height: 1.35; margin-bottom: 6px; text-align: justify; hyphens: auto; }
+.acts .beat span { font-weight: 600; color: var(--wine); margin-right: 6px; }
+.arc.compact { gap: 3px; margin-top: 4px; }
+.arc.compact li { font-size: 12.5px; }
+.arc.compact b { display: inline; margin-right: 6px; }
+.mu-merge { grid-template-columns: 440px 1fr; gap: 32px; }
+.mu-merge .script-sheet { font-size: 13px; padding: 16px 20px; }
+.mu-merge .strip.six { grid-template-columns: repeat(3, 140px); margin-top: 10px; }
+.mu-result { grid-template-columns: 1fr 700px; }
+.board-split { grid-template-columns: 540px 1fr; gap: 40px; }
+.script-sheet.board { padding: 14px 18px; font-size: 13px; line-height: 1.36; margin-bottom: 12px; }
+.script-sheet.board .slug { margin: 7px 0 2px; font-size: 12px; }
+.script-sheet.board .action { margin-bottom: 2px; }
+.script-sheet .vo { margin: 0 0 4px 40px; font-style: italic; color: var(--wine); }
+.script-sheet .vo b { font-style: normal; font-size: 12px; color: var(--ink); margin-right: 6px; }
+.vo-inline { font-style: italic; color: var(--wine); }
+.script-sheet.compact { margin-top: 12px; padding: 10px 14px; font-size: 12.5px; }
+.board-grid { display: grid; grid-template-columns: repeat(4, 280px); gap: 10px 16px; margin: 8px 0 10px; align-items: start; }
+.board-grid img { outline: 1px solid rgba(40, 19, 27, .16); }
+.board-note { font-size: var(--fs-note); color: var(--fg-muted); align-self: center; }
+.board-grid + table.shooting { margin-top: 0; font-size: 12.5px; }
+.board-grid + table.shooting td { padding: 4px 8px 4px 0; }
+.lm-merge { grid-template-columns: 1fr 540px; }
+.flow.two { columns: 2; column-gap: 24px; }
+.flow.two li { break-inside: avoid; }
+.strip.six-tall { grid-template-columns: repeat(6, 84px); gap: 7px; }
+.pair-row.top { margin-top: 0; align-items: flex-start; }
+
+/* ---- All work, by category ---- */
+.archive-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.cat-bar { display: flex; gap: 18px; font-size: var(--fs-note); color: var(--ink-muted); }
+.cat-bar span.on { color: var(--wine); text-decoration: underline; text-underline-offset: 4px; }
+.cat-bar sup { font-size: 10px; }
+h2.cat { font-size: 22px; margin: 6px 0 10px; }
+.cards.four { grid-template-columns: repeat(4, 1fr); gap: 18px 24px; margin-top: 0; }
+.cards.four .card-link { grid-template-columns: 104px 1fr; gap: 12px; }
+.cat-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.cards.one { grid-template-columns: 1fr; gap: 12px; margin-top: 0; }
+.cards.one .card-link { grid-template-columns: 64px 1fr; gap: 10px; }
+.cards.one .card-title { font-size: 14px; }
+.cards .card-role { font-size: 11.5px; }
+.toc-gap { margin-top: 18px; }
+
+/* Fit fixes, second pass */
+.script-sheet.board { font-size: 12.5px; }
+.skills .see a { white-space: nowrap; }
+.skills h2 { font-size: 30px; }
+.skills p { font-size: 17px; }
+.skills .see { font-size: var(--fs-body); }
+.cards.four { gap: 30px 24px; }
+.cards.four .card-link { grid-template-columns: 140px 1fr; }
+.cards.four .card-title { font-size: 16.5px; }
+.cards.four .card-role { font-size: 13px; }
+.cards.four .card-meta, .cards.four .card-go { font-size: 12px; }
+.grid-overview .lead { font-size: 21px; }
+.grid-overview p { font-size: 17px; }
+.cards.four { gap: 20px 24px; }
+.cards.four .card-link { grid-template-columns: 120px 1fr; }
+.cards.four .card-title { font-size: 15.5px; }
+.cards.four .card-role { font-size: 12.5px; }
+.cards.four .card-meta, .cards.four .card-go { font-size: 11.5px; }

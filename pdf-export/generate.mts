@@ -69,7 +69,7 @@ const qnhBeat = (id: string) => {
 /* ------------------------------------------------------------------ */
 /* Pages, anchors and images                                           */
 /* ------------------------------------------------------------------ */
-type Surface = "bone" | "wine" | "plum";
+type Surface = "bone" | "wine" | "plum" | "seam";
 type Page = { n: number; id: string; section: string; surface: Surface; html: string };
 const pages: Page[] = [];
 let current = 0;
@@ -126,7 +126,7 @@ function page(id: string, section: string, surface: Surface, body: (n: number) =
 function renderPage(p: Page) {
   current = p.n;
   const nav = NAV.map(([label, to]) => a(to, label, p.section.startsWith(label) ? "on" : "")).join("");
-  const star = p.surface === "bone" ? "star-wine" : "star-bone";
+  const star = p.surface === "bone" || p.surface === "seam" ? "star-wine" : "star-bone";
   return `<section class="page surface-${p.surface}" id="${p.id}">
   <header class="nav"><span class="brand"><img src="canva-assets/${star}.png" width="14" height="14" alt="">Felix Phan</span><span class="running">${esc(p.section)}</span><nav>${nav}</nav></header>
   <main class="sheet-body">${p.html}</main>
@@ -144,9 +144,6 @@ const stepTitle = (step: string, title: string) => `<p class="step">${esc(step)}
 /* ------------------------------------------------------------------ */
 /* Chapters                                                            */
 /* ------------------------------------------------------------------ */
-type CaseRef = { id: string; title: string; hero: string; excerpt: string };
-const CHAPTERS: { id: string; num: string; title: string; line: string; cases: CaseRef[] }[] = [];
-const FIFTEEN: { label: string; to: string }[] = [];
 
 /* ================================================================== */
 /* 1. Cover                                                            */
@@ -163,36 +160,41 @@ page("cover", "Home", "wine", () => `
 </div>`, 1, "Cover");
 
 /* ================================================================== */
-/* 2. Overview                                                         */
+/* 2. About, 3. Core skills                                            */
 /* ================================================================== */
-const writingCredits = projects.filter((p: P) => /script|writer/i.test(p.role));
-page("overview", "Overview", "bone", () => `
-<div class="grid-overview">
-  <div>
-    <h1>Story Architect</h1>
+page("about", "About", "bone", () => `
+<div class="split about">
+  <div class="col-media">${figure(about.images[0].src, "portrait", 470, 560, about.images[0].caption, "cover")}</div>
+  <div class="col-text">
+    <h1 class="h1-small">${esc(about.identity.title)} <em>${esc(about.identity.heading)}</em></h1>
+    ${meta(about.identity.facts.map((f: any) => [f.term, f.detail]) as [string, string][])}
     <p class="lead">${md(about.intro.lead)}</p>
-    <p class="lead differentiator">${frame("I am a writer who builds the scaffolding stories run on: beat sheets, segment maps, and run-of-show.")}</p>
-    ${paras([about.approach[1]])}
-    <div class="two-col small">
-      ${about.capability.items.filter((i: string[]) => i[0] === "Build the story").map((i: string[]) => `<div><h3>${esc(i[1])}</h3><p>${md(i[2])}</p></div>`).join("")}
-    </div>
+    ${paras(about.approach)}
   </div>
-  <div class="overview-stats">
-    ${stats([
-      { value: String(writingCredits.length), label: "projects with a script or writing credit" },
-      { value: "5", label: "StarX formats and maps developed, one delivered live" },
-      { value: "1st", label: "prize for audience engagement, Mùa Hạ Của Chúng Tôi (class collective)" },
-    ], "stack")}
-    ${todo("Productions shipped: a count of scripts that were produced or aired is not in the repo.")}
-  </div>
-</div>`, 1, "Overview");
-TODOS.push({ page: anchors.overview, what: "Overview: number of productions shipped (produced or aired scripts)" });
+</div>`, 1, "About");
 
-/* 3. Contents: filled after all pages exist (placeholder) */
+/* Capability tiers from app/content/about.ts, "Build the story" first for a writing reader. */
+const TIER_ORDER = ["Build the story", "Shape the strategy", "Lead the delivery"];
+const TIER_SEE: Record<string, [string, string][]> = {
+  "Build the story": [["starx", "StarX"], ["muaha", "Mùa Hạ Của Chúng Tôi"], ["pnj", "PNJ Mùa Cưới"], ["maggi", "MAGGI"], ["buv", "BUV"]],
+  "Shape the strategy": [["maggi", "MAGGI"], ["tresemme", "TRESemmé Vietnam"], ["starx", "StarX"]],
+  "Lead the delivery": [["littleme", "Little Me"], ["empacts", "EMPACTS"], ["belocal", "Be Local"]],
+};
+page("skills", "About", "bone", () => `
+<h1 class="h1-small">Core skills</h1>
+<div class="three-col skills">
+  ${TIER_ORDER.map((tier, i) => `<div class="${i === 0 ? "lead-tier" : ""}">
+    <p class="tier">${esc(tier)}</p>
+    ${about.capability.items.filter((it: string[]) => it[0] === tier).map((it: string[]) => `<h2>${esc(it[1])}</h2><p>${md(it[2])}</p>`).join("")}
+    <p class="see">See it in ${TIER_SEE[tier].map(([to, t]) => a(to, `${esc(t)} <span>p.%%PAGE:${to}%%</span>`)).join(", ")}</p>
+  </div>`).join("")}
+</div>`, 2, "Core skills");
+
+/* 4. Contents: filled after all pages exist (placeholder) */
 page("contents", "Featured", "bone", () => "%%CONTENTS%%", 1, "Contents");
 
 /* ================================================================== */
-/* Chapter opener                                                      */
+/* Chapter opener and the seam hero that opens every project          */
 /* ================================================================== */
 function chapterOpener(id: string, num: string, title: string, line: string, cases: [string, string, string][]) {
   page(id, num ? `${num} ${title}` : title, "wine", () => `
@@ -204,33 +206,39 @@ function chapterOpener(id: string, num: string, title: string, line: string, cas
 </div>`, 1, num ? `${num} ${title}` : title);
 }
 
-/* Case hero page */
-function heroPage(o: {
-  id: string; section: string; title: string; image?: string; imageFit?: "cover" | "contain";
-  logline: string; rows: [string, string][]; stripItems?: { value: string; unit?: string; label: string }[]; note?: string;
+/**
+ * First page of every project: a wine panel on the left (chapter, title,
+ * role, image crossing the seam) and the logline and facts on bone at right.
+ * The panel is the "new project starts here" signal.
+ */
+function seamHero(o: {
+  id: string; section: string; chapter: string; title: string; role: string;
+  image: string; imageFit?: "cover" | "contain"; imageH?: number;
+  logline: string; rows: [string, string][];
+  stripItems?: { value: string; unit?: string; label: string }[]; extra?: string;
 }) {
-  page(o.id, o.section, "bone", () => `
-<div class="hero">
-  <div class="hero-media">${o.image ? img(o.image, "hero", 600, 400, o.imageFit ?? "contain", o.title) : ""}
-    ${o.stripItems ? stats(o.stripItems, "four") : ""}</div>
-  <div class="hero-text">
-    <p class="step">Logline</p>
+  page(o.id, o.section, "seam", () => `
+<div class="seam-hero">
+  <div class="seam-left">
+    <p class="seam-chapter">${esc(o.chapter)}</p>
     <h1>${md(o.title)}</h1>
+    <p class="seam-role">${md(o.role)}</p>
+  </div>
+  <div class="seam-media">${img(o.image, "hero", 600, o.imageH ?? 330, o.imageFit ?? "contain", o.title.replace(/\*/g, ""))}</div>
+  <div class="seam-right">
+    <p class="step">Logline</p>
     <p class="logline">${md(o.logline)}</p>
     ${meta(o.rows)}
-    ${o.note ? `<p class="note">${md(o.note)}</p>` : ""}
+    ${o.stripItems ? stats(o.stripItems, "four") : ""}
+    ${o.extra ?? ""}
   </div>
 </div>`, 2, o.title.replace(/\*/g, ""));
 }
 
-/* Script / excerpt pages that still need the owner's exports */
-function excerptTodo(source: string, extra = "") {
+/* Script excerpts that still need the owner's exports */
+function excerptTodo(source: string) {
   TODOS.push({ page: current, what: `Script excerpt: ${source}` });
-  return `<div class="script-sheet pending">
-  <p class="step">Script excerpt</p>
-  ${todo(`Script excerpt from ${source}. Awaiting the exported document (retyped here as live text).`)}
-  ${extra}
-</div>`;
+  return `<div class="script-sheet pending">${todo(`Script excerpt from ${source}. Awaiting the exported document (retyped here as live text).`)}</div>`;
 }
 
 /* ================================================================== */
@@ -242,32 +250,18 @@ chapterOpener("ch1", "Ch.1", "Format & Show Development", "Game and show formats
   ["qnh", "Bếp Nhà Haha Gặp Bếp Cung Đình", "Script writer, self-initiated episode treatment"],
 ]);
 
-heroPage({
-  id: "starx", section: "Ch.1 StarX", title: "StarX", image: starx.hero.image,
+seamHero({
+  id: "starx", section: "Ch.1 StarX", chapter: "Chapter 1, Format & Show Development", title: "StarX", role: p35.role,
+  image: starx.hero.image, imageH: 360,
   logline: starx.tension,
   rows: [
-    ["Role", p35.role],
     ["Team", "Three-person founding team; live delivery shared across the three founders"],
     ["Timeframe", `${p35.year}; Map 01 ran ${starx.map01.chips[1]}`],
     ["Outcome", "One delivered two-day live event (15 players, 4 teams, 13 games) with recap video, player survey and post-event report."],
   ],
   stripItems: starx.hero.strip,
+  extra: `<p class="step">Brief and constraints</p>${paras(starx.map01.plan.body.slice(0, 1), "small-body")}`,
 });
-FIFTEEN.push({ label: "StarX", to: "starx" });
-
-page("starx-brief", "Ch.1 StarX", "bone", () => `
-<div class="split">
-  <div class="col-text">
-    ${stepTitle("Brief and constraints", starx.intro.title)}
-    ${paras(starx.intro.body.slice(0, 1))}
-    ${paras(starx.map01.plan.body.slice(0, 1))}
-    <p>${md(starx.map01.intro)}</p>
-  </div>
-  <div class="col-media pair">
-    ${figure(starx.map01.event.gamePhotos[0].src, "map", 225, 300, starx.map01.event.gamePhotos[0].caption, "cover")}
-    ${figure(starx.map01.event.gamePhotos[1].src, "scoring", 300, 300, starx.map01.event.gamePhotos[1].caption, "contain")}
-  </div>
-</div>`, 3, "Brief and constraints");
 
 page("starx-formats", "Ch.1 StarX", "bone", () => `
 ${stepTitle("Structure: the format lab", "Three product lines, one question")}
@@ -296,65 +290,55 @@ const SWV_ROUNDS: [string, string][] = [
   ["Ván 5", "Ván quyết định"],
 ];
 page("starx-structure", "Ch.1 StarX", "bone", () => `
-${stepTitle("Structure: segment map", "Sunday We Vibe EP01, from the production pack")}
-<div class="three-col swv">
-  <div>
-    <h3>Framework, every episode</h3>
-    <ol class="flow">${SWV_FRAME.map((f) => `<li>${f}</li>`).join("")}</ol>
-    <p class="muted">Mỗi tuần chỉ cần thay chủ đề training, mini challenge, và câu chuyện của tập. Phần còn lại giữ nguyên để series có tính kế thừa.</p>
-  </div>
-  <div>
-    <h3>Episode structure</h3>
+<div class="split swv-merge">
+  <div class="col-text swv">
+    ${stepTitle("Structure: segment map", "Sunday We Vibe EP01")}
+    <p class="frame-line"><b>Every episode</b> ${SWV_FRAME.join(" → ")}</p>
     <table class="data">${SWV_ACTS.map(([h, t, c]) => `<tr><th>${h}<span>${t}</span></th><td>${c}</td></tr>`).join("")}</table>
-  </div>
-  <div>
     <h3>What each round does for the story</h3>
     <table class="data">${SWV_ROUNDS.map(([h, c]) => `<tr><th>${h}</th><td>${c}</td></tr>`).join("")}</table>
-    <p class="muted">Ritual line, read word for word by Host Jeremy at the top of every episode: “Chưa ai từng chinh phục sàn đấu này, vậy nên hôm nay, ai cũng có thể là người đỉnh nhất”.</p>
   </div>
-</div>`, 3, "Structure: segment map");
-
-page("starx-excerpt", "Ch.1 StarX", "bone", () => `
-<div class="split even">
-  <div class="script-sheet">
-    <p class="step">Script excerpt</p>
-    <h2>Game of the week: Đọc vị đối thủ</h2>
-    <p class="action">Hai đội mạnh nhất đấu 5 ván. Mỗi đội xếp chiến thuật ra quân cho đối thủ theo, nhưng đối thủ mới là người quyết định ai mang số nào. Ai đọc vị đối phương giỏi hơn, đội đó vô địch.</p>
-    <ol class="rules">
-      <li>Mỗi đội có 3 người</li>
-      <li>Đội A viết ra: “Số 1 ra sân ván nào, số 2 ra sân ván nào...”. Đây là chiến thuật Đội A soạn cho Đội B đánh theo.</li>
-      <li>Đội B mới là người quyết định: trong đội mình, ai là số 1, số 2, số 3.</li>
-      <li>Vì vậy Đội A không biết mình vừa xếp lịch cho ai, cũng không biết ván này đội mình ai ra trận.</li>
-      <li>Khán giả chơi song song trò đoán này: số mấy là ai</li>
-      <li>Danh tính thật chỉ lộ ra ở cuối tập, ngay trước khi công bố đội thắng</li>
-    </ol>
+  <div class="script-sheet two-up">
+    <div>
+      <p class="step">Script excerpt</p>
+      <h2>Đọc vị đối thủ</h2>
+      <p class="action">Hai đội mạnh nhất đấu 5 ván. Mỗi đội xếp chiến thuật ra quân cho đối thủ theo, nhưng đối thủ mới là người quyết định ai mang số nào.</p>
+      <ol class="rules">
+        <li>Đội A viết ra: “Số 1 ra sân ván nào, số 2 ra sân ván nào...”. Đây là chiến thuật Đội A soạn cho Đội B đánh theo.</li>
+        <li>Đội B mới là người quyết định: trong đội mình, ai là số 1, số 2, số 3.</li>
+        <li>Khán giả chơi song song trò đoán này: số mấy là ai</li>
+        <li>Danh tính thật chỉ lộ ra ở cuối tập, ngay trước khi công bố đội thắng</li>
+      </ol>
+    </div>
+    <div>
+      <p class="slug">HỒI 1: MỞ MÀN, COLD OPEN</p>
+      <p class="char">HOST JEREMY (V.O.)</p>
+      <p class="dia">Sẽ thế nào nếu bạn trở thành người giỏi nhất của một trò chưa ai từng chơi? Chúng tôi làm điều đó tại STARX: chinh phục những thử thách chưa từng có.</p>
+      <p class="slug">HỒI 3: LỘ DIỆN VÀ KẾT QUẢ</p>
+      <p class="char">NGƯỜI CHƠI</p>
+      <p class="dia">Xin chào, mình là [Tên], và mình là số [X] của Đội [màu].</p>
+      <p class="action">Khoảnh khắc “à, hóa ra số 1 là người này!” và khoảnh khắc “đội nào thắng” dồn vào cùng một lúc.</p>
+      <p class="source">Source: Sunday We Vibe EP01 Production Pack, Ver 1.0, author Felix Phan.</p>
+    </div>
   </div>
-  <div class="script-sheet">
-    <p class="slug">HỒI 1: MỞ MÀN, COLD OPEN</p>
-    <p class="action">Tập mở bằng đoạn highlight nóng nhất của chính trận này: cắt dồn dập, không lộ ai thắng.</p>
-    <p class="char">HOST JEREMY (V.O.)</p>
-    <p class="dia">Sẽ thế nào nếu bạn trở thành người giỏi nhất của một trò chưa ai từng chơi? Những trò chưa từng thấy ở bất kỳ sự kiện nào? Không có người chơi mẫu nào để học theo? Chúng tôi làm điều đó tại STARX: chinh phục những thử thách chưa từng có.</p>
-    <p class="slug">HỒI 3: LỘ DIỆN VÀ KẾT QUẢ</p>
-    <p class="action">Trước khi công bố đội thắng, từng người chơi bước ra:</p>
-    <p class="char">NGƯỜI CHƠI</p>
-    <p class="dia">Xin chào, mình là [Tên], và mình là số [X] của Đội [màu].</p>
-    <p class="action">Khoảnh khắc “à, hóa ra số 1 là người này!” và khoảnh khắc “đội nào thắng” dồn vào cùng một lúc, thay vì tách rời làm nguội cảm xúc.</p>
-    <p class="source">Source: Sunday We Vibe EP01 Production Pack, Ep 01 Ver 1.0, author Felix Phan. ${esc(starx.formats.lines[1].items[0].tag)}.</p>
-  </div>
-</div>`, 3, "Script excerpt");
-FIFTEEN.push({ label: "StarX: script excerpt", to: "starx-excerpt" });
+</div>`, 3, "Structure and script excerpt");
 
 page("starx-result", "Ch.1 StarX", "bone", () => `
 <div class="split">
   <div class="col-text">
     ${stepTitle("Production result", starx.map01.outcome.title)}
+    <p>${md(starx.map01.intro)}</p>
     ${stats(starx.map01.outcome.stats, "four")}
     ${paras(starx.map01.outcome.body)}
     <p class="step">Reflection</p>
     <ul class="lessons">${starx.close.lessons.map((l: string) => `<li>${md(l)}</li>`).join("")}</ul>
   </div>
   <div class="col-media">
-    ${figure(starx.map01.event.photos[1].src, "drone", 500, 300, starx.map01.event.photos[1].caption, "cover")}
+    <div class="pair-row top">
+      ${figure(starx.map01.event.gamePhotos[0].src, "map", 170, 226, starx.map01.event.gamePhotos[0].caption, "cover")}
+      ${figure(starx.map01.event.gamePhotos[1].src, "scoring", 226, 226, starx.map01.event.gamePhotos[1].caption, "contain")}
+      ${figure(starx.map01.event.photos[1].src, "drone", 150, 226, starx.map01.event.photos[1].caption, "cover")}
+    </div>
     ${todo("Recap video keyframes: YouTube blocked the download here. Add 4 to 6 frames from the Map 01 recap.")}
     <p class="url">Recap video: youtube.com/watch?v=wB1Dcjcae8s</p>
   </div>
@@ -363,32 +347,23 @@ TODOS.push({ page: anchors["starx-result"], what: "StarX: 4 to 6 keyframes from 
 
 /* --- QNH --- */
 const qnhSup = SUPPORTING_CASES.P01;
-heroPage({
-  id: "qnh", section: "Ch.1 Bếp Nhà Haha", title: "Bếp Nhà Haha Gặp Bếp Cung Đình", image: REAL_IMAGES.P01.src,
+seamHero({
+  id: "qnh", section: "Ch.1 Bếp Nhà Haha", chapter: "Chapter 1, Format & Show Development", title: "Bếp Nhà Haha Gặp Bếp Cung Đình",
+  role: `${p01.role}; ${p01.publicType.toLowerCase()}`, image: REAL_IMAGES.P01.src,
   logline: "“Khi sự cảm ơn trở thành một cú scan, làm sao giữ được cử chỉ của con người?”",
   rows: [
-    ["Role", `${p01.role}; ${p01.publicType.toLowerCase()}`],
     ["Format", "Ăn uống + talkshow + travel, unscripted (Quán Nhà Haha, chặng Huế giả định)"],
     ["Timeframe", p01.year],
     ["Output", p01.output],
   ],
-  note: qnhSup.evidenceStatus,
+  extra: `<p class="note">${md(qnhSup.evidenceStatus)}</p>`,
 });
-FIFTEEN.push({ label: "Bếp Nhà Haha Gặp Bếp Cung Đình", to: "qnh" });
 
 const acts = [
-  { t: "Hồi 1: Nhịp sai", en: "The Wrong Rhythm", when: "Sáng đến trưa, bến thuyền", beats: ["1.1", "1.3", "1.5"] },
-  { t: "Hồi 2: Học cách tiếp đãi, không phải trình diễn", en: "Learning to Host, Not Perform", when: "Chiều, bếp trên thuyền và khoang nhạc", beats: ["2.4", "2.5", "2.6"] },
-  { t: "Hồi 3: Một cử chỉ mới, không phải chiêu thức mới", en: "A New Gesture, Not a Gimmick", when: "Hoàng hôn đến đêm, thuyền Rồng giữa sông Hương", beats: ["3.1", "3.3", "3.7"] },
+  { t: "Hồi 1: Nhịp sai", en: "The Wrong Rhythm", when: "Sáng đến trưa, bến thuyền", beat: "1.5" },
+  { t: "Hồi 2: Học cách tiếp đãi, không phải trình diễn", en: "Learning to Host, Not Perform", when: "Chiều, bếp trên thuyền và khoang nhạc", beat: "2.6" },
+  { t: "Hồi 3: Một cử chỉ mới, không phải chiêu thức mới", en: "A New Gesture, Not a Gimmick", when: "Hoàng hôn đến đêm, thuyền Rồng giữa sông Hương", beat: "3.7" },
 ];
-page("qnh-structure", "Ch.1 Bếp Nhà Haha", "bone", () => `
-${stepTitle("Structure: beat sheet", "Ba hồi, một ngày trên sông")}
-<p class="muted narrow">${md(qnhSup.deck.split(". ").slice(1, 2).join("") + ".")} Selected beats from the treatment, in the original Vietnamese.</p>
-<div class="three-col beats">
-  ${acts.map((ac) => `<div><h3>${esc(ac.t)}</h3><p class="tag">${esc(ac.en)}, ${esc(ac.when)}</p>
-    ${ac.beats.map((b) => `<p class="beat"><span>${b}</span>${md(qnhBeat(b))}</p>`).join("")}</div>`).join("")}
-</div>`, 3, "Structure: beat sheet");
-
 page("qnh-excerpt", "Ch.1 Bếp Nhà Haha", "bone", () => `
 <div class="split wide-left">
   <div class="script-sheet">
@@ -405,20 +380,17 @@ page("qnh-excerpt", "Ch.1 Bếp Nhà Haha", "bone", () => `
     <p class="action">${md(qnhBeat("3.6"))}</p>
   </div>
   <div class="col-text segment">
-    <p class="step">Structure: sponsor arc</p>
-    <h3>Tích hợp VCB DigiBank như một arc, không phải tag cuối</h3>
-    <ol class="arc">
+    <p class="step">Structure: beat sheet</p>
+    <div class="acts">${acts.map((ac) => `<div><h3>${esc(ac.t)}</h3><p class="tag">${esc(ac.en)}, ${esc(ac.when)}</p><p class="beat"><span>${ac.beat}</span>${md(qnhBeat(ac.beat))}</p></div>`).join("")}</div>
+    <p class="step">Sponsor arc: VCB DigiBank as an arc, not an end tag</p>
+    <ol class="arc compact">
       <li><b>Problem</b> Cast muốn giúp khách thể hiện sự cảm ơn nghệ nhân.</li>
       <li><b>Bad solution</b> QR standee ở cửa thuyền: “Nó giống thanh toán hóa đơn.”</li>
-      <li><b>Pushback</b> “Bông hoa ngày xưa không phải tiền. Là một cái gật đầu được làm thành vật.”</li>
       <li><b>Better solution</b> Bông hoa vật lý có gắn QR tag nhỏ phía sau.</li>
-      <li><b>Final gesture</b> Khách giữ lại tag như souvenir.</li>
       <li><b>Brand role</b> Logo chỉ xuất hiện ở khoảnh khắc scan, không trước.</li>
     </ol>
-    <p class="muted">${md(qnhSup.ownership)}</p>
   </div>
-</div>`, 3, "Script excerpt");
-FIFTEEN.push({ label: "Bếp Nhà Haha: script excerpt", to: "qnh-excerpt" });
+</div>`, 3, "Beat sheet and script excerpt");
 
 /* ================================================================== */
 /* Ch.2 Narrative & Screen                                             */
@@ -429,18 +401,18 @@ chapterOpener("ch2", "Ch.2", "Narrative & Screen", "Short fiction for the screen
   ["pnj", p03.title, p03.role],
 ]);
 
-heroPage({
-  id: "muaha", section: "Ch.2 Mùa Hạ Của Chúng Tôi", title: p02.title, image: muaHa.hero.image,
+seamHero({
+  id: "muaha", section: "Ch.2 Mùa Hạ Của Chúng Tôi", chapter: "Chapter 2, Narrative & Screen", title: p02.title,
+  role: `${p02.role}; sole credited script writer`, image: muaHa.hero.image,
   logline: "A graduation short film built around shared memory, conflict and the things classmates leave unsaid.",
   rows: [
-    ["Role", `${p02.role}; sole credited script writer`],
     ["Team", "Class collective D5 K60, Yên Hòa; direction and editing shared"],
     ["Timeframe", `${p02.year}, graduation season`],
     ["Outcome", "First Prize for audience engagement (Giải Nhất lượt tương tác), awarded to the class collective"],
   ],
   stripItems: muaHa.hero.strip,
+  extra: `<p class="step">Brief</p>${paras(muaHa.authorship.body.slice(0, 1), "small-body")}`,
 });
-FIFTEEN.push({ label: p02.title, to: "muaha" });
 
 const muFrames = ["01", "08", "14", "11", "21", "24"];
 const MU_SCENES: [string, string, string][] = [
@@ -450,23 +422,16 @@ const MU_SCENES: [string, string, string][] = [
   ["Cảnh 4", "Là những điều chưa kịp nói", "Làm hòa, lời xin lỗi, lời cảm ơn, lời tỏ tình"],
   ["Cảnh 5", "Outro", "Lớp học trống, chỉ còn một mình 01"],
 ];
-page("muaha-structure", "Ch.2 Mùa Hạ Của Chúng Tôi", "bone", () => `
-<div class="split">
+page("muaha-excerpt", "Ch.2 Mùa Hạ Của Chúng Tôi", "bone", () => `
+<div class="split mu-merge">
   <div class="col-text">
-    ${stepTitle("Brief and structure", muaHa.authorship.title)}
-    ${paras(muaHa.authorship.body.slice(0, 1))}
+    ${stepTitle("Structure", "Five scenes, one title card")}
     <table class="data scenes">${MU_SCENES.map(([n, t, d]) => `<tr><th>${n}</th><td><b>${t}</b> ${d}</td></tr>`).join("")}</table>
-    <p class="muted">Each act opens on the same title card, “Mùa hạ của chúng tôi là…”, completed differently every time. Scene list from the original script.</p>
-  </div>
-  <div class="col-media">
-    <div class="strip six">${muFrames.map((f, i) => img(`sources/p02-frame-${f}.jpg`, `frame-${i + 1}`, 168, 94.5, "cover", `Frame ${i + 1} of the film`)).join("")}</div>
-    <p class="caption">Six frames from the finished film, in running order. They stand in for the embedded video; the film runs 3 min 47 s.</p>
+    <p class="muted">Each act opens on the same title card, “Mùa hạ của chúng tôi là…”, completed differently every time.</p>
+    <div class="strip six">${muFrames.map((f, i) => img(`sources/p02-frame-${f}.jpg`, `frame-${i + 1}`, 140, 79, "cover", `Frame ${i + 1} of the film`)).join("")}</div>
+    <p class="caption">Six frames from the finished film, in running order (3 min 47 s).</p>
     <p class="url">Film: facebook.com/toi18k60.thamonghoanien/videos/1063462567710867</p>
   </div>
-</div>`, 3, "Brief and structure");
-
-page("muaha-excerpt", "Ch.2 Mùa Hạ Của Chúng Tôi", "bone", () => `
-<div class="split wide-left">
   <div class="script-sheet two-up">
     <div>
       <p class="step">Script excerpt</p>
@@ -493,12 +458,10 @@ page("muaha-excerpt", "Ch.2 Mùa Hạ Của Chúng Tôi", "bone", () => `
       <p class="source">Source: Mùa Hạ Của Chúng Tôi, lớp 12D5, script dated 24 April 2022.</p>
     </div>
   </div>
-  <div class="col-media">${figure(muaHa.script.creditsFigure.src, "credits", 330, 470, muaHa.script.creditsFigure.caption, "contain")}</div>
-</div>`, 3, "Script excerpt");
-FIFTEEN.push({ label: "Mùa Hạ: script excerpt", to: "muaha-excerpt" });
+</div>`, 3, "Structure and script excerpt");
 
 page("muaha-result", "Ch.2 Mùa Hạ Của Chúng Tôi", "bone", () => `
-<div class="split">
+<div class="split mu-result">
   <div class="col-text">
     ${stepTitle("Production result", "Screened at the Yên Hòa graduation-season showcase")}
     <p>${md(p02.significance)}</p>
@@ -507,21 +470,22 @@ page("muaha-result", "Ch.2 Mùa Hạ Của Chúng Tôi", "bone", () => `
     ${paras(muaHa.demonstrates.body)}
   </div>
   <div class="col-media pair">
-    ${figure(muaHa.script.awardFigure.src, "award", 300, 380, muaHa.script.awardFigure.caption, "cover")}
-    ${figure(muaHa.script.cameoFigure!.src, "cameo", 240, 380, muaHa.script.cameoFigure!.caption, "cover")}
+    ${figure(muaHa.script.creditsFigure.src, "credits", 220, 400, muaHa.script.creditsFigure.caption, "contain")}
+    ${figure(muaHa.script.awardFigure.src, "award", 220, 400, muaHa.script.awardFigure.caption, "cover")}
+    ${figure(muaHa.script.cameoFigure!.src, "cameo", 180, 400, muaHa.script.cameoFigure!.caption, "cover")}
   </div>
 </div>`, 3, "Production result and reflection");
 
-heroPage({
-  id: "pnj", section: "Ch.2 PNJ Mùa Cưới", title: p03.title, image: REAL_IMAGES.P03.src,
+seamHero({
+  id: "pnj", section: "Ch.2 PNJ Mùa Cưới", chapter: "Chapter 2, Narrative & Screen", title: p03.title, role: p03.role,
+  image: REAL_IMAGES.P03.src,
   logline: p03.approach,
   rows: [
-    ["Role", p03.role],
     ["Team", "Four-person academic pitch team"],
     ["Timeframe", p03.year],
     ["Brief", p03.tension],
   ],
-  note: `${p03s.evidenceStatus} ${p03s.capability}`,
+  extra: `<p class="note">${md(`${p03s.evidenceStatus} ${p03s.capability}`)}</p>`,
 });
 const PNJ_BEATS = ["Bà Nga kể chuyện tình ngày xưa; ông Long: “ngày xưa thì làm gì có cầu hôn!”", "Bà tìm thấy chiếc nhẫn cỏ vàng úa trong album cũ", "Hồi tưởng: chiếc nhẫn cỏ trước cửa hàng PNJ", "Ông Long nhờ hai cháu giúp cầu hôn bà", "Loạt cảnh chuẩn bị: bóng bay, bánh, chọn nhẫn PNJ", "Mưa to phá hỏng mọi thứ", "Cầu hôn dưới mưa: “Lấy anh nhé?”", "“Chỉ cần muốn, không bao giờ là muộn”, logo PNJ"];
 page("pnj-excerpt", "Ch.2 PNJ Mùa Cưới", "bone", () => `
@@ -546,7 +510,6 @@ page("pnj-excerpt", "Ch.2 PNJ Mùa Cưới", "bone", () => `
     <p class="source">Beats summarised from the five-page screenplay; excerpt from pages 4 and 5, retyped. Celtx screenplay format.</p>
   </div>
 </div>`, 3, "Script excerpt");
-FIFTEEN.push({ label: "PNJ: script excerpt", to: "pnj-excerpt" });
 
 /* ================================================================== */
 /* Ch.3 Commercial Scripts                                             */
@@ -559,98 +522,88 @@ chapterOpener("ch3", "Ch.3", "Commercial Scripts", "TVC scripts and storyboards,
   ["buv", p05.title, p05.role],
 ]);
 
-heroPage({
-  id: "maggi", section: "Ch.3 MAGGI", title: "MAGGI Recipe Solution", image: maggi.hero.image,
-  logline: "[TODO] One-line logline of the Tết 2026 TVC story.",
+current = pages.length + 1; /* so frame() records this page */
+seamHero({
+  id: "maggi", section: "Ch.3 MAGGI", chapter: "Chapter 3, Commercial Scripts", title: "MAGGI Recipe Solution", role: p13.role,
+  image: maggi.creative.bigIdeaFigure.src, imageH: 338,
+  logline: frame("At year’s end, an office worker worn out by work runs into a friend just home from abroad, who shows her the small MAGGI secret behind every braised dish: “Vạn món kho ngon, vạn điều như ý”."),
   rows: [
-    ["Role", p13.role],
     ["Timeframe", p13.year],
     ["Direction", "Authentic Convenience: ease shown as recognisable cooking behaviour"],
     ["Status", maggi.creative.note.body],
   ],
+  extra: `<p class="step">The insight the script is built on</p>
+    <p class="small-body">${md(maggi.insight.body[0])}</p>
+    <p class="pull small">${md("That shifted the problem from “make MAGGI more visible” to **make convenience feel credible, useful and culturally lived rather than merely claimed**.")}</p>
+    ${stats(maggi.researchQuestion.stat.items, "four")}`,
 });
-TODOS.push({ page: anchors.maggi, what: "MAGGI: one-line logline of the Tết 2026 TVC" });
-FIFTEEN.push({ label: "MAGGI Recipe Solution", to: "maggi" });
 
-page("maggi-insight", "Ch.3 MAGGI", "bone", () => `
-<div class="split">
+/* Key lines from the storyboard (p13-storyboard.png), retyped as live text. */
+const MAGGI_SCENES: [string, string, string?][] = [
+  ["SCENE 1 (3s), HCMC STREET AT DUSK", "A rides her motorbike wearily through narrow streets at dusk. Distant, overlapping echoes of tense office meeting voices: “Deadline... Q4 target... KPI...”"],
+  ["SCENE 2 (2s), THE ALLEY, YEAR-END FEAST", "A slows down and notices B helping others season food using a MAGGI sauce bottle. POV from A’s bike, cut to a wide shot of the joyful neighbourhood."],
+  ["SCENE 4 (2s)", "A picks up a spoonful of powdered seasoning, about to add it to the pot. B gently stops her with a smile.", "Đừng nêm tay, thử bí quyết của tớ xem!"],
+  ["SCENE 5 (3s)", "B proudly holds up a bottle of MAGGI sauce. Pride, a sense of home.", "Đây là bảo bối tớ luôn dùng, mỗi khi nhớ món Việt, nhỏ nhưng có võ đó nha"],
+  ["SCENE 6 (2s)", "A and B side by side in front of the bubbling pot.", "Bên đấy NẤU MÓN KHO NÀO tớ cũng cho vào là xong!"],
+  ["SCENES 7 TO 11", "Two pots, two transformations, then a shared year-end table."],
+  ["SCENE 12 (2s)", "Product and tagline on screen as the feast fades behind MAGGI bottles.", "Maggi - Vạn món kho ngon, vạn điều như ý"],
+];
+page("maggi-storyboard", "Ch.3 MAGGI", "bone", () => `
+<div class="split board-split">
+  <div class="col-media">${figure(maggi.creative.storyboardFigure.src, "storyboard", 540, 560, "The script is the storyboard: 12 scenes, 30 seconds, from the proposed Tết 2026 ITVC.", "contain", "doc")}</div>
   <div class="col-text">
-    ${stepTitle("Brief: the insight the script is built on", maggi.insight.title)}
-    ${paras(maggi.insight.body.slice(0, 1))}
-    <p class="pull">${md("That shifted the problem from “make MAGGI more visible” to **make convenience feel credible, useful and culturally lived rather than merely claimed**.")}</p>
-    ${stats(maggi.researchQuestion.stat.items, "four")}
-  </div>
-  <div class="col-media">${figure(maggi.insight.commentThemesFigure.src, "themes", 520, 440, maggi.insight.commentThemesFigure.caption, "contain", "doc")}</div>
-</div>`, 3, "The insight the script is built on");
-
-page("maggi-structure", "Ch.3 MAGGI", "bone", () => `
-${stepTitle("Structure: storyboard", maggi.creative.title)}
-<p class="narrow">${md(maggi.creative.body[0])}</p>
-<div class="row-figs">
-  ${figure(maggi.creative.bigIdeaFigure.src, "big-idea", 440, 370, maggi.creative.bigIdeaFigure.caption, "contain", "doc")}
-  ${figure(maggi.creative.storyboardFigure.src, "storyboard", 650, 370, maggi.creative.storyboardFigure.caption, "contain", "doc")}
-</div>`, 3, "Structure: storyboard");
-
-page("maggi-excerpt", "Ch.3 MAGGI", "bone", () => `
-<div class="split wide-left">
-  <div>${excerptTodo("the MAGGI Tết 2026 TVC script (Canva proposal deck)")}</div>
-  <div class="col-text">
+    <div class="script-sheet board">
+      <p class="step">Script excerpt: the storyboard, retyped</p>
+      ${MAGGI_SCENES.map(([slug, action, vo]) => `<p class="slug">${esc(slug)}</p><p class="action">${esc(action)}</p>${vo ? `<p class="vo"><b>${slug.startsWith("SCENE 12") ? "V.O." : "B (V.O.)"}</b> ${esc(vo)}</p>` : ""}`).join("")}
+      <p class="source">Characters: (A) an office worker overwhelmed by year-end work; (B) a Vietnamese friend returning home from abroad.</p>
+    </div>
     <p class="step">Reflection</p>
-    <h3>${esc(maggi.demonstrates.title)}</h3>
-    ${paras(maggi.demonstrates.body)}
+    ${paras(maggi.demonstrates.body, "small-body")}
     <p class="url">Proposal deck: canva.com/design/DAGunqNlgh8</p>
   </div>
-</div>`, 3, "Script excerpt and reflection");
-FIFTEEN.push({ label: "MAGGI: script excerpt", to: "maggi-excerpt" });
+</div>`, 3, "Storyboard script and reflection");
 
-/* Cleaning Frenzy */
-page("cleaning", "Ch.3 Cleaning Frenzy", "bone", () => `
-<div class="split">
-  <div class="col-text">
-    <p class="step">Logline</p>
-    <h1 class="h1-small">${esc(p07.title)}</h1>
-    <p class="logline">${md(p07s.sections![0].body[0])}</p>
-    ${meta([["Role", p07.role], ["Timeframe", p07.year], ["Brief", p07s.deck], ["Credit", p07s.ownership!]])}
+/* Cleaning Frenzy: one page. The storyboard is the script. */
+const CF_LINES: [string, string, string][] = [
+  ["2 to 6", "Three bored siblings drag through the pre-Tết clean.", "“Buồn quá!” “Chán quá!” “Mệt quá!” “Tết nhà mình chẳng vuiii”"],
+  ["7 to 10", "A has an idea and pulls a board game box from a drawer. The Clock wakes up and snaps its finger.", "Text: “Cleaning Frenzy time!”"],
+  ["11 to 20", "The siblings turn into Đông Hồ characters. Mission cards turn chores into timed missions.", "Text: “Game on”"],
+  ["21 to 24", "Fireworks, grandparents at the door, the Clock nods. A real board game box and CTA.", ""],
+];
+seamHero({
+  id: "cleaning", section: "Ch.3 Cleaning Frenzy", chapter: "Chapter 3, Commercial Scripts", title: p07.title, role: p07.role,
+  image: p07s.sections![0].figure!.src, imageH: 338,
+  logline: p07s.deck,
+  rows: [["Timeframe", p07.year], ["Credit", p07s.ownership!]],
+  extra: `<div class="script-sheet board compact">
+    <p class="step">Script excerpt: the storyboard (24 panels, 30 to 45 s, YouTube), retyped</p>
+    ${CF_LINES.map(([n, act, vo]) => `<p class="slug">PANELS ${n}</p><p class="action">${esc(act)}${vo ? ` <span class="vo-inline">${esc(vo)}</span>` : ""}</p>`).join("")}
   </div>
-  <div class="col-media">${figure(p07s.sections![0].figure!.src, "storyboard", 540, 470, p07s.sections![0].figure!.caption, "contain", "doc")}</div>
-</div>`, 2, p07.title);
-page("cleaning-excerpt", "Ch.3 Cleaning Frenzy", "bone", () => `
-<div class="split wide-left">
-  <div>${excerptTodo("the Cleaning Frenzy Tết TVC script (Canva proposal)")}</div>
-  <div class="col-text">
-    <p class="step">Production result</p>
-    ${figure(p07s.sections![0].figures![0].src, "onset", 440, 250, p07s.sections![0].figures![0].caption, "cover")}
-    ${paras(p07s.sections![1].body)}
-    <p class="muted">${md(p07s.capability)}</p>
-  </div>
-</div>`, 3, "Script excerpt");
+  <p class="note">${md(p07s.capability)}</p>`,
+});
 
 /* BUV */
-page("buv", "Ch.3 BUV", "bone", () => `
-<div class="split">
-  <div class="col-text">
-    <p class="step">Logline</p>
-    <h1 class="h1-small">${esc(p05.title)}</h1>
-    <p class="logline">${md(p05s.deck)}</p>
-    ${meta([["Role", p05.role], ["Timeframe", p05.year], ["Script", "21 planned scenes, 1:32 proposed duration"], ["Status", p05s.evidenceStatus.split(", with")[0] + ". Production status not verified."]])}
-    <h3>${esc(p05s.sections![0].title)}</h3>
-    ${paras(p05s.sections![0].body)}
-  </div>
-  <div class="col-media">${figure(p05s.sections![0].figure!.src, "idea", 540, 330, p05s.sections![0].figure!.caption, "contain", "doc")}</div>
-</div>`, 2, p05.title);
+seamHero({
+  id: "buv", section: "Ch.3 BUV", chapter: "Chapter 3, Commercial Scripts", title: p05.title, role: p05.role,
+  image: p05s.sections![0].figure!.src, imageH: 338,
+  logline: p05s.deck,
+  rows: [["Timeframe", p05.year], ["Script", "21 planned scenes, 1:32 proposed duration"], ["Status", p05s.evidenceStatus.split(", with")[0] + ". Production status not verified."]],
+  extra: `<p class="step">${esc(p05s.sections![0].title)}</p>${paras(p05s.sections![0].body, "small-body")}`,
+});
 const BUV_SCENES: [string, string, string, string][] = [
   ["1", "A sit in his high school classroom tensely. (5s)", "Medium shot. Central frame from the back zooming in. VFX: VR images of innovative news around the world pop-up around A. SFX: Tic-tac clock", "The Industrial Revolution 5.0 are landing…"],
   ["2", "A turns head back. Slightly terrified but amazed emotion. (3s)", "Close-up. SFX: Tic-tac clock, tsunami wave coming", "… faster… closer…"],
   ["3", "Reflection of tsunami wave in A’s eyeballs. The wave slowly splits in half, A admired the wave’s majestic. (4s)", "Extreme close-up. VFX: the wave’s reflection.", "… and offer more opportunities than ever before…"],
   ["4", "A hesitating reaches hand out, touches the water wall of tsunami. (3s)", "Medium shot. Profile technique. Match cut with scene 5.", "It’s time for you to catch the futuristic wave…"],
 ];
-page("buv-structure", "Ch.3 BUV", "bone", () => `
-${stepTitle("Script excerpt: scene cluster 1 of 5", p05s.sections![1].title)}
-<p class="narrow">A high school student stressed out under the pressure of the ever-evolving innovative global landscape. The tension appears to him as a tsunami wave, faster and closer than ever. However, the wave doesn’t turn out to be a threat, but rather an opportunity for him to step outside of his comfort zone.</p>
-<table class="data shooting"><thead><tr><th>Scene</th><th>Action</th><th>Camera, VFX, SFX</th><th>V.O.</th></tr></thead>
-${BUV_SCENES.map(([n, act, cam, vo]) => `<tr><td>${n}</td><td>${act}</td><td>${cam}</td><td><em>${vo}</em></td></tr>`).join("")}</table>
-<p class="source">Structure: five scene clusters, scenes 1 to 21, total 1:32. Excerpt retyped from the proposal’s storyline pages (pages 8 and 9).</p>`, 3, "Script excerpt");
-FIFTEEN.push({ label: "BUV: script excerpt", to: "buv-structure" });
+page("buv-storyboard", "Ch.3 BUV", "bone", () => `
+${stepTitle("Script excerpt: the storyboard", "Scenes 1 to 21, one wave")}
+<div class="board-grid">
+  ${["09", "10", "11", "12", "13", "14", "15"].map((n, i) => img(`sources/p05-storyboard-${n}.png`, `storyboard-${i + 1}`, 280, 157.5, "contain", `BUV proposal storyboard, page ${Number(n)}`, "doc-img")).join("")}
+  <p class="board-note">Storyboard and storyline pages 9 to 15 of the proposal, in order. Five scene clusters, 21 scenes, 1:32 in total. The first four scenes, retyped below.</p>
+</div>
+<table class="data shooting">
+${BUV_SCENES.map(([n, act, cam, vo]) => `<tr><td>${n}</td><td>${act}</td><td>${cam}</td><td><em>${vo}</em></td></tr>`).join("")}</table>`, 3, "Storyboard script");
 
 /* ================================================================== */
 /* Ch.4 Experience Storytelling                                        */
@@ -660,56 +613,36 @@ chapterOpener("ch4", "Ch.4", "Experience Storytelling", "A physical space writte
   ["littleme", "Little Me", p22.role],
 ]);
 const ex = littleMe.experienceDesign;
-heroPage({
-  id: "littleme", section: "Ch.4 Little Me", title: "Little Me", image: littleMe.hero.image,
+seamHero({
+  id: "littleme", section: "Ch.4 Little Me", chapter: "Chapter 4, Experience Storytelling", title: "Little Me", role: p22.role,
+  image: littleMe.hero.image,
   logline: "A self-paced interactive exhibition, more invitation than instruction, where students moved through small activities at their own pace.",
   rows: [
-    ["Role", p22.role],
     ["Team", "27 people; RMIT Diversity & Inclusion Office, Wellbeing, Student Life, Current Media Club and independent RMIT artists"],
     ["Timeframe", `${p22.year}, RMIT Hanoi Industry and Innovation Hub`],
     ["Outcome", "316 visits and 34,588 organic reach; both KPIs exceeded"],
   ],
   stripItems: littleMe.hero.strip,
+  extra: `<p class="step">Brief and constraints</p><p class="small-body">${md(littleMe.participation.body[0].split(". ")[0] + ".")}</p>`,
 });
-FIFTEEN.push({ label: "Little Me", to: "littleme" });
 
-page("littleme-brief", "Ch.4 Little Me", "bone", () => `
-<div class="split">
-  <div class="col-text">
-    ${stepTitle("Brief and constraints", littleMe.participation.title)}
-    ${paras(littleMe.participation.body)}
-  </div>
-  <div class="col-media">${figure(ex.artworkFigure.src, "artwork", 520, 420, ex.artworkFigure.caption, "cover")}</div>
-</div>`, 3, "Brief and constraints");
-
-const journey = ["Childhood Core Memories", "Drawing Little Me", "Shower Thoughts", "Accept Your Differences", "Calm Jar Decoration", "Supportive Booklet", "Buddy Pick-up"];
+/* Visitor journey in the order of the numbered floor-plan legend. */
+const journey = ["Check-in and name tag", "Buddy pick-up", "Exhibition Zone I: Childhood’s Core Memories", "Drawing Little Me, table and pinboard", "Shower Thoughts", "Exhibition Zone II: Accept Your Differences", "Calm Jar Decoration", "Supportive Booklet"];
 page("littleme-structure", "Ch.4 Little Me", "bone", () => `
-<div class="split">
+<div class="split lm-merge">
   <div class="col-text">
     ${stepTitle("Structure: the visitor’s story arc", ex.title)}
-    ${paras(ex.body)}
-    <ol class="flow">${journey.map((j) => `<li>${j}</li>`).join("")}</ol>
-    <p class="muted">Activities as listed in the event copy. Childhood Core Memories opened the journey and Buddy Pick-up closed it.</p>
-  </div>
-  <div class="col-media">${figure(ex.floorPlanFigure.src, "floor-plan", 540, 450, ex.floorPlanFigure.caption, "contain", "doc")}</div>
-</div>`, 3, "Structure: the visitor's story arc");
-
-page("littleme-excerpt", "Ch.4 Little Me", "bone", () => `
-<div class="split">
-  <div>${excerptTodo("the Little Me wall texts and the visitor-journey copy (and the “Little Special U” booklet text)")}
-    <div class="pair-row">
-      ${figure(ex.zoneFigure.src, "zone", 250, 188, ex.zoneFigure.caption, "cover")}
-      ${figure(ex.bookletFigure.src, "booklet", 250, 188, ex.bookletFigure.caption, "cover")}
-    </div>
+    ${paras(ex.body, "small-body")}
+    <ol class="flow tight two">${journey.map((j) => `<li>${j}</li>`).join("")}</ol>
+    <p class="muted">Order follows the numbered legend of the floor plan.</p>
+    ${excerptTodo("the Little Me wall texts and the visitor-journey copy (and the “Little Special U” booklet text)")}
   </div>
   <div class="col-media">
-    <div class="strip three tall">${["1", "7", "13"].map((t, i) => img(`sources/p22-jar-${t}.jpg`, `jar-${i + 1}`, 130, 231, "cover")).join("")}</div>
-    <p class="caption">${md(ex.jarVideo.caption)} Three frames from the 15-second clip.</p>
-    <div class="strip three tall">${["0.5", "2.8", "5.2"].map((t, i) => img(`sources/p22-setup-${t}.jpg`, `setup-${i + 1}`, 130, 231, "cover")).join("")}</div>
-    <p class="caption">${md(ex.setupVideo.caption)} Three frames from the 6-second clip.</p>
+    ${figure(ex.floorPlanFigure.src, "floor-plan", 540, 290, ex.floorPlanFigure.caption, "contain", "doc")}
+    <div class="strip six-tall">${["1", "7", "13"].map((t, i) => img(`sources/p22-jar-${t}.jpg`, `jar-${i + 1}`, 84, 149, "cover")).join("")}${["0.5", "2.8", "5.2"].map((t, i) => img(`sources/p22-setup-${t}.jpg`, `setup-${i + 1}`, 84, 149, "cover")).join("")}</div>
+    <p class="caption">Left: ${md(ex.jarVideo.caption)} Right: ${md(ex.setupVideo.caption)} Three frames from each clip.</p>
   </div>
-</div>`, 3, "Script excerpt: wall texts");
-FIFTEEN.push({ label: "Little Me: wall texts", to: "littleme-excerpt" });
+</div>`, 3, "Structure and wall texts");
 
 page("littleme-result", "Ch.4 Little Me", "bone", () => `
 <div class="split">
@@ -735,19 +668,15 @@ chapterOpener("support", "", "Where my stories come from", "Research, audiences,
   ["empacts", "EMPACTS", "Founder and Vice-President"],
 ]);
 function supportPage(id: string, title: string, p: P, artSrc: string, artCaption: string, skill: string, fit: "cover" | "contain" = "contain") {
-  page(id, "Where my stories come from", "bone", () => `
-<div class="split">
-  <div class="col-text">
-    <p class="step">Logline</p>
-    <h1 class="h1-small">${esc(title)}</h1>
-    <p class="logline">${md(p.tension)}</p>
-    ${meta([["Role", p.role], ["Timeframe", p.year], ["Type", p.publicType]])}
-    <p class="step">The writing skill it shows</p>
-    <p class="lead">${frame(skill)}</p>
-    ${todo("Source documents for this project are linked on the website only.")}
-  </div>
-  <div class="col-media">${figure(artSrc, "artifact", 560, 470, artCaption, fit, "doc")}</div>
-</div>`, 2, title);
+  current = pages.length + 1; /* so frame() records this page */
+  seamHero({
+    id, section: "Where my stories come from", chapter: "Where my stories come from", title, role: p.role,
+    image: artSrc, imageFit: fit, imageH: 338,
+    logline: p.tension,
+    rows: [["Timeframe", p.year], ["Type", p.publicType], ["Key artifact", artCaption]],
+    extra: `<p class="step">The writing skill it shows</p><p class="lead">${frame(skill)}</p>
+      ${todo("Source documents for this project are linked on the website only.")}`,
+  });
 }
 supportPage("tresemme", "TRESemmé Vietnam", p20, tresemme.creatorSystem.figure.src, tresemme.creatorSystem.figure.caption,
   "Audience insight into a story angle: turning a gap between visibility and connection into the idea “Step up your hair game at home”.");
@@ -757,48 +686,60 @@ supportPage("empacts", "EMPACTS", p25, "/images/cases/p25/p25-event.jpg", "The w
   "Building a community and its narrative: an organisation of 54 members, six departments, and 21 roles that had to explain itself in public.", "cover");
 
 /* ================================================================== */
-/* Archive                                                             */
+/* All work: two pages, grouped by the site's category filters         */
 /* ================================================================== */
 const CASE_ANCHOR: Record<string, string> = { P35: "starx", P01: "qnh", P02: "muaha", P03: "pnj", P13: "maggi", P07: "cleaning", P05: "buv", P22: "littleme", P20: "tresemme", P31: "belocal", P25: "empacts" };
-const score = (p: P) =>
-  (/script|writer|creative|director|art director/i.test(p.role) ? 4 : 0) +
-  (p.tags.includes("Creative Content") ? 2 : 0) +
-  (p.tags.includes("Culture & Editorial") ? 1 : 0);
+/* Each project sits once, under the first of its site tags in this order (writing first). */
+const CATEGORY_ORDER = ["Creative Content", "Culture & Editorial", "Event & Production", "Sustainability & Advocacy", "Strategy & Research", "Project Management"];
 const yearNum = (y: string) => Number((y.match(/\d{4}/g) ?? ["0"]).slice(-1)[0]);
-const ordered = [...projects].sort((x: P, y: P) => score(y) - score(x) || yearNum(y.year) - yearNum(x.year));
+const groups = CATEGORY_ORDER.map((c) => ({
+  cat: c,
+  items: projects.filter((p: P) => CATEGORY_ORDER.find((k) => p.tags.includes(k)) === c)
+    .sort((x: P, y: P) => Number(!!CASE_ANCHOR[y.id]) - Number(!!CASE_ANCHOR[x.id]) || yearNum(y.year) - yearNum(x.year)),
+})).filter((g) => g.items.length);
 const thumbOf = (p: P) => {
   const im = REAL_IMAGES[p.id];
   if (!im) return null;
   return im.poster ?? im.thumb;
 };
-for (let i = 0; i < ordered.length; i += 9) {
-  const chunk = ordered.slice(i, i + 9);
-  const first = i === 0;
-  page(first ? "archive" : `archive-${i / 9 + 1}`, "All Work", "bone", () => `
-${first ? `<h1 class="h1-small">All work</h1><p class="muted narrow">All 26 projects, ordered by how much writing they hold: scripts and creative work first. Featured projects link to their pages.</p>` : ""}
-<div class="cards ${first ? "" : "full"}">
-  ${chunk.map((p: P) => {
-    const t = thumbOf(p);
-    const inner = `${t ? img(t, `card-${p.id.toLowerCase()}`, 120, 90, "cover", p.title) : `<span class="plate"><img src="canva-assets/star-bone.png" width="28" height="28" alt=""></span>`}
-      <span class="card-text"><span class="card-title">${esc(p.title)}</span><span class="card-role">${esc(p.role)}</span><span class="card-meta">${esc(p.year)}, ${esc(p.publicType)}</span><span class="card-tags">${esc(p.tags.join(", "))}</span>${CASE_ANCHOR[p.id] ? `<span class="card-go">See page ${"%%PAGE:" + CASE_ANCHOR[p.id] + "%%"} →</span>` : ""}</span>`;
-    return `<div class="card">${CASE_ANCHOR[p.id] ? a(CASE_ANCHOR[p.id], inner, "card-link") : `<div class="card-link">${inner}</div>`}</div>`;
-  }).join("")}
-</div>`, first ? 1 : undefined, first ? "All work" : undefined);
-}
+const card = (p: P, tw: number, th: number) => {
+  const t = thumbOf(p);
+  const others = p.tags.filter((t: string) => t !== groups.find((g) => g.items.includes(p))!.cat);
+  const inner = `${t ? img(t, `card-${p.id.toLowerCase()}`, tw, th, "cover", p.title) : `<span class="plate" style="width:${tw}px;height:${th}px"><img src="canva-assets/star-bone.png" width="24" height="24" alt=""></span>`}
+    <span class="card-text"><span class="card-title">${esc(p.title)}</span><span class="card-role">${esc(p.role)}</span><span class="card-meta">${esc(p.year)}${others.length ? `, also ${esc(others.join(", "))}` : ""}</span>${CASE_ANCHOR[p.id] ? `<span class="card-go">See page %%PAGE:${CASE_ANCHOR[p.id]}%% →</span>` : ""}</span>`;
+  return `<div class="card">${CASE_ANCHOR[p.id] ? a(CASE_ANCHOR[p.id], inner, "card-link") : `<div class="card-link">${inner}</div>`}</div>`;
+};
+const catBar = (on: string[]) => `<p class="cat-bar">${groups.map((g) => `<span class="${on.includes(g.cat) ? "on" : ""}">${esc(g.cat)} <sup>${g.items.length}</sup></span>`).join("")}</p>`;
+page("archive", "All Work", "bone", () => `
+<div class="archive-head"><h1 class="h1-small">All work</h1>${catBar([groups[0].cat])}</div>
+<h2 class="cat">${esc(groups[0].cat)}</h2>
+<div class="cards four">${groups[0].items.map((p: P) => card(p, 120, 90)).join("")}</div>`, 1, "All work");
+page("archive-2", "All Work", "bone", () => `
+<div class="archive-head"><h1 class="h1-small">All work</h1>${catBar(groups.slice(1).map((g) => g.cat))}</div>
+<div class="cat-cols">${groups.slice(1).map((g) => `<div><h2 class="cat">${esc(g.cat)}</h2><div class="cards one">${g.items.map((p: P) => card(p, 64, 48)).join("")}</div></div>`).join("")}</div>`);
 
 /* ================================================================== */
-/* About + Contact                                                     */
+/* Overview + Contact                                                  */
 /* ================================================================== */
-page("about", "About", "bone", () => `
-<div class="split about">
-  <div class="col-media">${figure(about.images[0].src, "portrait", 470, 560, about.images[0].caption, "cover")}</div>
-  <div class="col-text">
-    <h1 class="h1-small">${esc(about.identity.title)} <em>${esc(about.identity.heading)}</em></h1>
-    ${meta(about.identity.facts.map((f: any) => [f.term, f.detail]) as [string, string][])}
+const writingCredits = projects.filter((p: P) => /script|writer/i.test(p.role));
+page("overview", "Overview", "bone", () => `
+<div class="grid-overview">
+  <div>
+    <h1>Story Architect</h1>
     <p class="lead">${md(about.intro.lead)}</p>
-    ${paras(about.approach)}
+    <p class="lead differentiator">${frame("I am a writer who builds the scaffolding stories run on: beat sheets, segment maps, and run-of-show.")}</p>
+    ${paras([about.approach[1]])}
   </div>
-</div>`, 1, "About");
+  <div class="overview-stats">
+    ${stats([
+      { value: String(writingCredits.length), label: "projects with a script or writing credit" },
+      { value: "5", label: "StarX formats and maps developed, one delivered live" },
+      { value: "1st", label: "prize for audience engagement, Mùa Hạ Của Chúng Tôi (class collective)" },
+    ], "stack")}
+    ${todo("Productions shipped: a count of scripts that were produced or aired is not in the repo.")}
+  </div>
+</div>`, 1, "Overview");
+TODOS.push({ page: anchors.overview, what: "Overview: number of productions shipped (produced or aired scripts)" });
 
 const email = contact.channels.find((c: any) => c.kind === "Email").value;
 const linkedin = contact.channels.find((c: any) => c.kind === "LinkedIn").value;
@@ -820,15 +761,14 @@ page("contact", "Contact", "wine", () => `
 /* ================================================================== */
 const FIFTEEN_PATH = [
   { label: "Ch.1 StarX", to: "starx" },
-  { label: "Ch.1 excerpt: Sunday We Vibe EP01", to: "starx-excerpt" },
+  { label: "Ch.1 excerpt: Sunday We Vibe EP01", to: "starx-structure" },
   { label: "Ch.2 Mùa Hạ Của Chúng Tôi", to: "muaha" },
   { label: "Ch.2 excerpt: Mùa Hạ script", to: "muaha-excerpt" },
   { label: "Ch.3 MAGGI Recipe Solution", to: "maggi" },
-  { label: "Ch.3 excerpt: BUV TVC, scenes 1 to 4", to: "buv-structure" },
+  { label: "Ch.3 excerpt: MAGGI storyboard script", to: "maggi-storyboard" },
   { label: "Ch.4 Little Me", to: "littleme" },
-  { label: "Ch.4 excerpt: Little Me wall texts", to: "littleme-excerpt" },
+  { label: "Ch.4 excerpt: the visitor’s story arc", to: "littleme-structure" },
 ];
-void FIFTEEN;
 const contentsPage = pages.find((p) => p.id === "contents")!;
 current = contentsPage.n;
 const chapterRows = [
@@ -845,12 +785,17 @@ contentsPage.html = `
     <p class="step">The 15-minute path</p>
     <p class="muted">The lead case of each chapter and one script excerpt per chapter.</p>
     <ul class="toc">${FIFTEEN_PATH.map((f) => `<li>${a(f.to, `<span>${esc(f.label)}</span><span>${anchors[f.to]}</span>`)}</li>`).join("")}</ul>
+    <p class="step toc-gap">Before the work</p>
+    <ul class="toc">
+      <li>${a("about", `<span>About</span><span>${anchors.about}</span>`)}</li>
+      <li>${a("skills", `<span>Core skills</span><span>${anchors.skills}</span>`)}</li>
+    </ul>
   </div>
   <div>
     <p class="step">The full path</p>
     <ul class="toc">${chapterRows.map(([id, t, cases]) => `<li class="chap">${a(id, `<span>${esc(t)}</span><span>${anchors[id]}</span>`)}</li>${cases.map(([cid, ct]) => `<li class="sub">${a(cid, `<span>${esc(ct)}</span><span>${anchors[cid]}</span>`)}</li>`).join("")}`).join("")}
-    <li class="chap">${a("archive", `<span>All work, 26 projects</span><span>${anchors.archive}</span>`)}</li>
-    <li class="chap">${a("about", `<span>About</span><span>${anchors.about}</span>`)}</li>
+    <li class="chap">${a("archive", `<span>All work, ${projects.length} projects by category</span><span>${anchors.archive}</span>`)}</li>
+    <li class="chap">${a("overview", `<span>Overview</span><span>${anchors.overview}</span>`)}</li>
     <li class="chap">${a("contact", `<span>Contact</span><span>${anchors.contact}</span>`)}</li></ul>
   </div>
 </div>`;
@@ -863,6 +808,7 @@ for (const s of ["star-silver.png", "star-wine.png", "star-bone.png"]) {
 }
 let body = pages.map(renderPage).join("\n");
 body = body.replace(/%%PAGE:([a-z0-9-]+)%%/g, (_, id) => String(anchors[id]));
+for (const l of links) l.label = l.label.replace(/%%PAGE:([a-z0-9-]+)%%/g, (_, id) => String(anchors[id]));
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Felix Phan, Portfolio 2026</title>
