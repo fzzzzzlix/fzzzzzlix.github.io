@@ -3,32 +3,36 @@
     "cover": 1,
     "about": 2,
     "write": 3,
-    "qnh": 4,
-    "qnh-script": 5,
-    "qnh-structure": 6,
-    "starx": 7,
-    "starx-script": 8,
-    "starx-result": 9,
-    "muaha": 10,
-    "muaha-script": 11,
-    "muaha-result": 12,
-    "pnj": 13,
-    "pnj-script": 14,
-    "maggi": 15,
-    "maggi-board": 16,
-    "cleaning": 17,
-    "cleaning-board": 18,
-    "buv": 19,
-    "buv-board": 20,
-    "littleme": 21,
-    "littleme-journey": 22,
-    "research": 23,
-    "tresemme": 23,
-    "belocal": 23,
-    "empacts": 23,
-    "archive": 24,
-    "archive-2": 25,
-    "contact": 26
+    "starx": 4,
+    "starx-slate": 5,
+    "starx-rules": 6,
+    "starx-script": 7,
+    "starx-result": 8,
+    "qnh": 9,
+    "qnh-question": 10,
+    "qnh-mirrors": 11,
+    "qnh-script": 12,
+    "qnh-structure": 13,
+    "muaha": 14,
+    "muaha-script": 15,
+    "muaha-result": 16,
+    "pnj": 17,
+    "pnj-script": 18,
+    "maggi": 19,
+    "maggi-board": 20,
+    "cleaning": 21,
+    "cleaning-board": 22,
+    "buv": 23,
+    "buv-board": 24,
+    "littleme": 25,
+    "littleme-journey": 26,
+    "research": 27,
+    "tresemme": 27,
+    "belocal": 27,
+    "empacts": 27,
+    "archive": 28,
+    "archive-2": 29,
+    "contact": 30
   },
   "outline": [
     {
@@ -53,136 +57,151 @@
     },
     {
       "level": 2,
-      "title": "Bếp Nhà Haha Gặp Bếp Cung Đình",
+      "title": "StarX",
       "page": 4
     },
     {
       "level": 3,
-      "title": "Script",
+      "title": "Format slate",
       "page": 5
     },
     {
       "level": 3,
-      "title": "Structure and sponsor arc",
+      "title": "Rules that write the story",
       "page": 6
     },
     {
-      "level": 2,
-      "title": "StarX",
+      "level": 3,
+      "title": "Script",
       "page": 7
     },
     {
       "level": 3,
-      "title": "Script",
+      "title": "Result",
       "page": 8
     },
     {
-      "level": 3,
-      "title": "Result",
+      "level": 2,
+      "title": "Bếp Nhà Haha Gặp Bếp Cung Đình",
       "page": 9
     },
     {
-      "level": 1,
-      "title": "Ch.2 Short Film",
-      "page": 10
-    },
-    {
-      "level": 2,
-      "title": "Mùa Hạ Của Chúng Tôi",
+      "level": 3,
+      "title": "From a heritage problem to a question",
       "page": 10
     },
     {
       "level": 3,
-      "title": "Script",
+      "title": "Two mirrors",
       "page": 11
     },
     {
       "level": 3,
-      "title": "Result",
+      "title": "Script",
       "page": 12
     },
     {
-      "level": 2,
-      "title": "PNJ Mùa Cưới 2024",
+      "level": 3,
+      "title": "Structure and sponsor arc",
       "page": 13
+    },
+    {
+      "level": 1,
+      "title": "Ch.2 Short Film",
+      "page": 14
+    },
+    {
+      "level": 2,
+      "title": "Mùa Hạ Của Chúng Tôi",
+      "page": 14
     },
     {
       "level": 3,
       "title": "Script",
-      "page": 14
-    },
-    {
-      "level": 1,
-      "title": "Ch.3 TVC",
-      "page": 15
-    },
-    {
-      "level": 2,
-      "title": "MAGGI Recipe Solution",
       "page": 15
     },
     {
       "level": 3,
-      "title": "Storyboard script",
+      "title": "Result",
       "page": 16
     },
     {
       "level": 2,
-      "title": "Cleaning Frenzy Tết Campaign",
+      "title": "PNJ Mùa Cưới 2024",
       "page": 17
     },
     {
       "level": 3,
-      "title": "Storyboard script",
+      "title": "Script",
       "page": 18
     },
     {
+      "level": 1,
+      "title": "Ch.3 TVC",
+      "page": 19
+    },
+    {
       "level": 2,
-      "title": "BUV Data Science & AI Programme TVC",
+      "title": "MAGGI Recipe Solution",
       "page": 19
     },
     {
       "level": 3,
-      "title": "Storyboard script",
+      "title": "Story strip",
       "page": 20
     },
     {
-      "level": 1,
-      "title": "Ch.4 Experience",
-      "page": 21
-    },
-    {
       "level": 2,
-      "title": "Little Me",
+      "title": "Cleaning Frenzy Tết Campaign",
       "page": 21
     },
     {
       "level": 3,
-      "title": "Journey and result",
+      "title": "Story strip",
       "page": 22
     },
     {
-      "level": 1,
-      "title": "Research behind the writing",
+      "level": 2,
+      "title": "BUV Data Science & AI Programme TVC",
       "page": 23
     },
     {
-      "level": 1,
-      "title": "All work",
+      "level": 3,
+      "title": "Story strip",
       "page": 24
     },
     {
       "level": 1,
-      "title": "Contact",
+      "title": "Ch.4 Experience",
+      "page": 25
+    },
+    {
+      "level": 2,
+      "title": "Little Me",
+      "page": 25
+    },
+    {
+      "level": 3,
+      "title": "Journey and result",
       "page": 26
+    },
+    {
+      "level": 1,
+      "title": "Research behind the writing",
+      "page": 27
+    },
+    {
+      "level": 1,
+      "title": "All work",
+      "page": 28
+    },
+    {
+      "level": 1,
+      "title": "Contact",
+      "page": 30
     }
   ],
   "links": [
-    {
-      "from": 2,
-      "label": "Sole script writer, co-director, Mùa Hạ Của Chúng Tôi, Award",
-      "to": "muaha"
-    },
     {
       "from": 2,
       "label": "Creative Lead and Format Developer, StarX, Produced",
@@ -194,113 +213,118 @@
       "to": "qnh"
     },
     {
-      "from": 24,
-      "label": "StarX, See page 7 →, 2026",
-      "to": "starx"
-    },
-    {
-      "from": 24,
-      "label": "Bếp Nhà Haha Gặp Bếp Cung Đình, See page 4 →, 2026",
-      "to": "qnh"
-    },
-    {
-      "from": 24,
-      "label": "Cleaning Frenzy Tết Campaign, See page 17 →, 2024-2025",
-      "to": "cleaning"
-    },
-    {
-      "from": 24,
-      "label": "MAGGI Recipe Solution: Research to Execution, See page 15 →, 2025",
-      "to": "maggi"
-    },
-    {
-      "from": 24,
-      "label": "PNJ Mùa Cưới 2024, See page 13 →, 2024",
-      "to": "pnj"
-    },
-    {
-      "from": 24,
-      "label": "BUV Data Science &amp; AI Programme TVC, See page 19 →, 2024",
-      "to": "buv"
-    },
-    {
-      "from": 24,
-      "label": "Mùa Hạ Của Chúng Tôi, See page 10 →, 2022",
+      "from": 2,
+      "label": "Sole script writer, co-director, Mùa Hạ Của Chúng Tôi, Award",
       "to": "muaha"
     },
     {
-      "from": 25,
-      "label": "Little Me: Mental-Wellness Interactive Exhibition, See page 21 →, 3-5 April 2024",
-      "to": "littleme"
+      "from": 28,
+      "label": "StarX, Creative Lead &amp; Format Developer, 2026, See page 4 →",
+      "to": "starx"
     },
     {
-      "from": 25,
-      "label": "EMPACTS: Startup Ecosystem for SDGs, See page 23 →, May-Dec 2024",
-      "to": "research"
-    },
-    {
-      "from": 25,
-      "label": "Be Local, See page 23 →, 2025",
-      "to": "research"
-    },
-    {
-      "from": 25,
-      "label": "TRESemmé Vietnam Insights Report and Media Plan, See page 23 →, July 2024",
-      "to": "research"
-    },
-    {
-      "from": 3,
-      "label": "Bếp Nhà Haha Gặp Bếp Cung Đình, 4",
+      "from": 28,
+      "label": "Bếp Nhà Haha Gặp Bếp Cung Đình, Script writer, 2026, See page 9 →",
       "to": "qnh"
     },
     {
+      "from": 28,
+      "label": "Cleaning Frenzy Tết Campaign, Production director &amp; script writer, 2024-2025, See page 21 →",
+      "to": "cleaning"
+    },
+    {
+      "from": 28,
+      "label": "MAGGI Recipe Solution: Research to Execution, Researcher, scriptwriter &amp; storyboard, 2025, See page 19 →",
+      "to": "maggi"
+    },
+    {
+      "from": 28,
+      "label": "PNJ Mùa Cưới 2024, Scriptwriter, 2024, See page 17 →",
+      "to": "pnj"
+    },
+    {
+      "from": 28,
+      "label": "BUV Data Science &amp; AI Programme TVC, Lead creative, 2024, See page 23 →",
+      "to": "buv"
+    },
+    {
+      "from": 28,
+      "label": "Mùa Hạ Của Chúng Tôi, Sole script writer; co-director &amp; co-editor, 2022, See page 14 →",
+      "to": "muaha"
+    },
+    {
+      "from": 29,
+      "label": "Little Me: Mental-Wellness Interactive Exhibition, Head Organiser, 3-5 April 2024, See page 25 →",
+      "to": "littleme"
+    },
+    {
+      "from": 29,
+      "label": "EMPACTS: Startup Ecosystem for SDGs, Founder &amp; Vice-President, May-Dec 2024, See page 27 →",
+      "to": "research"
+    },
+    {
+      "from": 29,
+      "label": "Be Local, Project Manager, 2025, See page 27 →",
+      "to": "research"
+    },
+    {
+      "from": 29,
+      "label": "TRESemmé Vietnam Insights Report and Media Plan, Researcher &amp; media planner, July 2024, See page 27 →",
+      "to": "research"
+    },
+    {
       "from": 3,
-      "label": "StarX, 7",
+      "label": "StarX, 4",
       "to": "starx"
     },
     {
       "from": 3,
-      "label": "Mùa Hạ Của Chúng Tôi, 10",
+      "label": "Bếp Nhà Haha Gặp Bếp Cung Đình, 9",
+      "to": "qnh"
+    },
+    {
+      "from": 3,
+      "label": "Mùa Hạ Của Chúng Tôi, 14",
       "to": "muaha"
     },
     {
       "from": 3,
-      "label": "PNJ Mùa Cưới 2024, 13",
+      "label": "PNJ Mùa Cưới 2024, 17",
       "to": "pnj"
     },
     {
       "from": 3,
-      "label": "MAGGI Recipe Solution, 15",
+      "label": "MAGGI Recipe Solution, 19",
       "to": "maggi"
     },
     {
       "from": 3,
-      "label": "Cleaning Frenzy Tết Campaign, 17",
+      "label": "Cleaning Frenzy Tết Campaign, 21",
       "to": "cleaning"
     },
     {
       "from": 3,
-      "label": "BUV Data Science &amp; AI Programme TVC, 19",
+      "label": "BUV Data Science &amp; AI Programme TVC, 23",
       "to": "buv"
     },
     {
       "from": 3,
-      "label": "Little Me, 21",
+      "label": "Little Me, 25",
       "to": "littleme"
     },
     {
       "from": 3,
-      "label": "Research behind the writing, 23",
+      "label": "Research behind the writing, 27",
       "to": "research"
     },
     {
       "from": 3,
-      "label": "All work, 26 projects by category, 24",
+      "label": "All work, 26 projects by category, 28",
       "to": "archive"
     },
     {
       "from": 3,
-      "label": "Contact, 26",
+      "label": "Contact, 30",
       "to": "contact"
     },
     {
@@ -950,6 +974,106 @@
     },
     {
       "from": 26,
+      "label": "Contact",
+      "to": "contact"
+    },
+    {
+      "from": 27,
+      "label": "Home",
+      "to": "cover"
+    },
+    {
+      "from": 27,
+      "label": "Featured",
+      "to": "write"
+    },
+    {
+      "from": 27,
+      "label": "All Work",
+      "to": "archive"
+    },
+    {
+      "from": 27,
+      "label": "About",
+      "to": "about"
+    },
+    {
+      "from": 27,
+      "label": "Contact",
+      "to": "contact"
+    },
+    {
+      "from": 28,
+      "label": "Home",
+      "to": "cover"
+    },
+    {
+      "from": 28,
+      "label": "Featured",
+      "to": "write"
+    },
+    {
+      "from": 28,
+      "label": "All Work",
+      "to": "archive"
+    },
+    {
+      "from": 28,
+      "label": "About",
+      "to": "about"
+    },
+    {
+      "from": 28,
+      "label": "Contact",
+      "to": "contact"
+    },
+    {
+      "from": 29,
+      "label": "Home",
+      "to": "cover"
+    },
+    {
+      "from": 29,
+      "label": "Featured",
+      "to": "write"
+    },
+    {
+      "from": 29,
+      "label": "All Work",
+      "to": "archive"
+    },
+    {
+      "from": 29,
+      "label": "About",
+      "to": "about"
+    },
+    {
+      "from": 29,
+      "label": "Contact",
+      "to": "contact"
+    },
+    {
+      "from": 30,
+      "label": "Home",
+      "to": "cover"
+    },
+    {
+      "from": 30,
+      "label": "Featured",
+      "to": "write"
+    },
+    {
+      "from": 30,
+      "label": "All Work",
+      "to": "archive"
+    },
+    {
+      "from": 30,
+      "label": "About",
+      "to": "about"
+    },
+    {
+      "from": 30,
       "label": "Contact",
       "to": "contact"
     }
@@ -957,55 +1081,51 @@
   "todos": [],
   "framing": [
     {
-      "page": 15,
+      "page": 19,
       "text": "At year’s end, an office worker worn out by work runs into a friend just home from abroad, who shows her the small secret behind every braised dish."
     },
     {
-      "page": 22,
+      "page": 26,
       "text": "Welcomed"
     },
     {
-      "page": 22,
+      "page": 26,
       "text": "Accompanied"
     },
     {
-      "page": 22,
+      "page": 26,
       "text": "Nostalgic"
     },
     {
-      "page": 22,
+      "page": 26,
       "text": "Playful"
     },
     {
-      "page": 22,
+      "page": 26,
       "text": "Reflective"
     },
     {
-      "page": 22,
+      "page": 26,
       "text": "Seen"
     },
     {
-      "page": 22,
+      "page": 26,
       "text": "Safe to pause"
     },
     {
-      "page": 22,
+      "page": 26,
       "text": "Calm"
     },
     {
-      "page": 22,
+      "page": 26,
       "text": "Supported"
     },
     {
-      "page": 23,
+      "page": 27,
       "text": "Audience research that found the story angle: “Step up your hair game at home”."
     },
     {
-      "page": 23,
-      "text": "A seven-person venture held together by one workflow, the scaffolding a writers’ room runs on."
-    },
-    {
-      "page": 23,
+      "page": 27,
       "text": "A 54-member community for social enterprise that had to explain itself in public."
     },
     {
@@ -1027,154 +1147,222 @@
   ],
   "interview": [
     {
-      "page": 22,
+      "page": 26,
       "text": "A talk, a booth, a panel: all proven. But would a student having a hard month walk up to a booth and say so? So I chose the format with no template."
     },
     {
-      "page": 22,
+      "page": 26,
       "text": "For the university, the risk was a painful memory. So we built a response procedure for distressed visitors and checked every contributed piece before display."
     },
     {
-      "page": 22,
+      "page": 26,
       "text": "People do not sneak friends into something that was just okay."
     }
   ],
   "notes": [
     {
-      "page": 5,
-      "text": "A modern ear meets a court rhythm: the conflict is tempo, not personality."
-    },
-    {
-      "page": 5,
-      "text": "The episode’s theme lands in one line, given to the elder, not the host."
-    },
-    {
-      "page": 5,
-      "text": "The scene ends on a silence: the cast member learns rather than wins."
-    },
-    {
-      "page": 5,
-      "text": "The sponsor beat is written as a gesture: two short sentences split the thanks from the transaction."
-    },
-    {
-      "page": 5,
-      "text": "Hold on the hand-over; the scan comes after, never before."
-    },
-    {
-      "page": 8,
+      "page": 7,
       "text": "Cold open cut from this episode’s own climax, with the winner hidden."
     },
     {
-      "page": 8,
+      "page": 7,
       "text": "The opening question is the brand promise: anyone can be best at a game nobody has played."
     },
     {
-      "page": 8,
+      "page": 7,
       "text": "The rules briefing ends on one line the audience can repeat."
     },
     {
-      "page": 8,
+      "page": 7,
       "text": "Two payoffs in one beat: who each number was, then who won, so the emotion does not cool."
     },
     {
-      "page": 8,
-      "text": "The call to action recasts viewers as players who have not played yet, instead of “follow, subscribe”."
+      "page": 7,
+      "text": "The call to action recasts viewers as players who have not played yet."
     },
     {
-      "page": 11,
+      "page": 12,
+      "text": "A modern ear meets a court rhythm: the conflict is tempo, not personality."
+    },
+    {
+      "page": 12,
+      "text": "“Đợi” echoes Jun’s lesson in the kitchen (2.1): the episode’s theme said twice, by two elders."
+    },
+    {
+      "page": 12,
+      "text": "The scene ends on a silence: the cast member learns rather than wins."
+    },
+    {
+      "page": 12,
+      "text": "The sponsor beat is written as a gesture: two short sentences split the thanks from the transaction."
+    },
+    {
+      "page": 12,
+      "text": "Hold on the hand-over; the scan comes after, never before."
+    },
+    {
+      "page": 15,
       "text": "The fight is trivial on purpose: the smaller the cause, the bigger what goes unsaid."
     },
     {
-      "page": 11,
+      "page": 15,
       "text": "One title card, completed differently in every act, is the film’s spine."
     },
     {
-      "page": 11,
+      "page": 15,
       "text": "The apology comes at a doorstep: the threshold does the work a speech would."
     },
     {
-      "page": 11,
+      "page": 15,
       "text": "A stutter in the dialogue, “t-t”, carries the nerves the actor needs."
     },
     {
-      "page": 11,
+      "page": 15,
       "text": "The film closes on a look back, not a line."
     },
     {
-      "page": 14,
+      "page": 18,
       "text": "The plan fails on screen, so the proposal has to stand on its own."
     },
     {
-      "page": 14,
+      "page": 18,
       "text": "He apologises before he asks: he owns the failure first."
     },
     {
-      "page": 14,
+      "page": 18,
       "text": "He switches from “tôi” to “anh”: the voice of a young suitor, fifty years late."
     },
     {
-      "page": 14,
+      "page": 18,
       "text": "She answers in kind, “em”, as the flashback opens on the grass ring of their youth."
     },
     {
-      "page": 16,
-      "text": "Year-end pressure arrives as sound before any face: office voices over a tired ride."
-    },
-    {
-      "page": 16,
-      "text": "The product enters as a correction between friends, not a claim."
-    },
-    {
-      "page": 16,
-      "text": "“Nhỏ nhưng có võ”: the benefit in a friend’s slang, the line people repeat."
-    },
-    {
-      "page": 16,
-      "text": "Two pots, mirrored shots: convenience shown as variety."
-    },
-    {
-      "page": 16,
-      "text": "The tagline pairs “kho” with a Tết wish, so the dish carries the greeting."
-    },
-    {
-      "page": 18,
-      "text": "Open on the chore nobody films: the pre-Tết clean, not the reunion dinner."
-    },
-    {
-      "page": 18,
-      "text": "Four complaints in four shots build boredom as rhythm: “Buồn quá”, “Chán quá”, “Mệt quá”, “Tết nhà mình chẳng vuiii”."
-    },
-    {
-      "page": 18,
-      "text": "The product enters as a character: the Clock starts the game, not a pack shot."
-    },
-    {
-      "page": 18,
-      "text": "A switch to Đông Hồ art marks the turn from chore to play."
-    },
-    {
-      "page": 18,
-      "text": "The end card turns the character back into the real box."
+      "page": 20,
+      "text": "Pressure arrives as sound before any face."
     },
     {
       "page": 20,
-      "text": "A ticking clock under scene 1 sets pressure before any line is spoken."
+      "text": "The friend enters before the brand."
     },
     {
       "page": 20,
-      "text": "One V.O. sentence breaks across shots, so the line builds like the wave."
+      "text": "The product enters as a correction between friends; the benefit in a friend’s slang."
     },
     {
       "page": 20,
-      "text": "The touch in scene 4 is the turn: fear becomes a choice."
+      "text": "Convenience shown as variety."
     },
     {
       "page": 20,
-      "text": "Hands carry the arc: touching the wave, opening the door, reaching for the satellite."
+      "text": "“Kho” paired with a Tết wish: the dish carries the greeting."
+    },
+    {
+      "page": 22,
+      "text": "Four complaints, four shots: boredom as rhythm."
+    },
+    {
+      "page": 22,
+      "text": "The product enters as a character, not a pack shot."
+    },
+    {
+      "page": 22,
+      "text": "The art style switch marks chore to play."
+    },
+    {
+      "page": 22,
+      "text": "The character turns back into the product."
+    },
+    {
+      "page": 24,
+      "text": "The touch is the turn: fear becomes a choice."
+    },
+    {
+      "page": 24,
+      "text": "Ideas shown as light, not lectures."
+    },
+    {
+      "page": 24,
+      "text": "Hands carry the arc."
+    },
+    {
+      "page": 24,
+      "text": "The wave returns as something he controls."
+    },
+    {
+      "page": 24,
+      "text": "The story ends where it began, changed."
+    }
+  ],
+  "placeholders": [
+    {
+      "page": 20,
+      "desc": "filmstrip of all 12 MAGGI storyboard scenes, the five hero panels outlined"
+    },
+    {
+      "page": 22,
+      "desc": "filmstrip of all 24 Cleaning Frenzy panels, the four hero panels outlined"
+    },
+    {
+      "page": 24,
+      "desc": "filmstrip of all 21 BUV storyboard scenes, the five hero panels outlined"
+    }
+  ],
+  "heroes": [
+    {
+      "page": 20,
+      "src": "sources/p13-panel-01.png"
     },
     {
       "page": 20,
-      "text": "The wave returns at the end as something he conducts."
+      "src": "sources/p13-panel-02.png"
+    },
+    {
+      "page": 20,
+      "src": "sources/p13-panel-05.png"
+    },
+    {
+      "page": 20,
+      "src": "sources/p13-panel-07.png"
+    },
+    {
+      "page": 20,
+      "src": "sources/p13-panel-12.png"
+    },
+    {
+      "page": 22,
+      "src": "sources/p07-panel-02.jpg"
+    },
+    {
+      "page": 22,
+      "src": "sources/p07-panel-10.jpg"
+    },
+    {
+      "page": 22,
+      "src": "sources/p07-panel-11.jpg"
+    },
+    {
+      "page": 22,
+      "src": "sources/p07-panel-24.jpg"
+    },
+    {
+      "page": 24,
+      "src": "sources/p05-panel-04.jpg"
+    },
+    {
+      "page": 24,
+      "src": "sources/p05-panel-06.jpg"
+    },
+    {
+      "page": 24,
+      "src": "sources/p05-panel-11.jpg"
+    },
+    {
+      "page": 24,
+      "src": "sources/p05-panel-16.jpg"
+    },
+    {
+      "page": 24,
+      "src": "sources/p05-panel-20.jpg"
     }
   ],
   "manifest": [
@@ -1188,437 +1376,413 @@
       "file": "p04-hero.jpg",
       "page": 4,
       "slot": "hero",
-      "source": "/images/p01-qnh.jpg"
-    },
-    {
-      "file": "p07-hero.jpg",
-      "page": 7,
-      "slot": "hero",
       "source": "/images/cases/p35/p35-map01-drone.jpg"
     },
     {
-      "file": "p09-rule-card.png",
-      "page": 9,
+      "file": "p08-rule-card.png",
+      "page": 8,
       "slot": "rule-card",
       "source": "sources/p35-rule-card-crop.png"
     },
     {
-      "file": "p09-scoring.jpg",
-      "page": 9,
+      "file": "p08-scoring.jpg",
+      "page": 8,
       "slot": "scoring",
       "source": "/images/cases/p35/p35-map01-scoring-sheet.jpg"
     },
     {
-      "file": "p09-recap.jpg",
-      "page": 9,
+      "file": "p08-recap.jpg",
+      "page": 8,
       "slot": "recap",
       "source": "sources/p35-recap-title.jpg"
     },
     {
-      "file": "p10-hero.jpg",
-      "page": 10,
+      "file": "p09-hero.jpg",
+      "page": 9,
+      "slot": "hero",
+      "source": "/images/p01-qnh.jpg"
+    },
+    {
+      "file": "p14-hero.jpg",
+      "page": 14,
       "slot": "hero",
       "source": "sources/p02-frame-21.jpg"
     },
     {
-      "file": "p12-frame-1.jpg",
-      "page": 12,
+      "file": "p16-frame-1.jpg",
+      "page": 16,
       "slot": "frame-1",
       "source": "sources/p02-frame-01.jpg"
     },
     {
-      "file": "p12-frame-2.jpg",
-      "page": 12,
+      "file": "p16-frame-2.jpg",
+      "page": 16,
       "slot": "frame-2",
       "source": "sources/p02-frame-08.jpg"
     },
     {
-      "file": "p12-frame-3.jpg",
-      "page": 12,
+      "file": "p16-frame-3.jpg",
+      "page": 16,
       "slot": "frame-3",
       "source": "sources/p02-frame-14.jpg"
     },
     {
-      "file": "p12-frame-4.jpg",
-      "page": 12,
+      "file": "p16-frame-4.jpg",
+      "page": 16,
       "slot": "frame-4",
       "source": "sources/p02-frame-11.jpg"
     },
     {
-      "file": "p12-frame-5.jpg",
-      "page": 12,
+      "file": "p16-frame-5.jpg",
+      "page": 16,
       "slot": "frame-5",
       "source": "sources/p02-frame-21.jpg"
     },
     {
-      "file": "p12-frame-6.jpg",
-      "page": 12,
+      "file": "p16-frame-6.jpg",
+      "page": 16,
       "slot": "frame-6",
       "source": "sources/p02-frame-24.jpg"
     },
     {
-      "file": "p12-award.jpg",
-      "page": 12,
+      "file": "p16-award.jpg",
+      "page": 16,
       "slot": "award",
       "source": "/images/cases/p02/p02-award.jpg"
     },
     {
-      "file": "p12-credits.jpg",
-      "page": 12,
+      "file": "p16-credits.jpg",
+      "page": 16,
       "slot": "credits",
       "source": "/images/cases/p02/p02-credits.jpg"
-    },
-    {
-      "file": "p13-hero.jpg",
-      "page": 13,
-      "slot": "hero",
-      "source": "/images/p03-pnj.jpg"
-    },
-    {
-      "file": "p15-hero.jpg",
-      "page": 15,
-      "slot": "hero",
-      "source": "/images/p13-maggi.jpg"
-    },
-    {
-      "file": "p16-panel-1.png",
-      "page": 16,
-      "slot": "panel-1",
-      "source": "sources/p13-panel-01.png"
-    },
-    {
-      "file": "p16-panel-2.png",
-      "page": 16,
-      "slot": "panel-2",
-      "source": "sources/p13-panel-02.png"
-    },
-    {
-      "file": "p16-panel-3.png",
-      "page": 16,
-      "slot": "panel-3",
-      "source": "sources/p13-panel-04.png"
-    },
-    {
-      "file": "p16-panel-4.png",
-      "page": 16,
-      "slot": "panel-4",
-      "source": "sources/p13-panel-05.png"
-    },
-    {
-      "file": "p16-panel-5.png",
-      "page": 16,
-      "slot": "panel-5",
-      "source": "sources/p13-panel-07.png"
-    },
-    {
-      "file": "p16-panel-6.png",
-      "page": 16,
-      "slot": "panel-6",
-      "source": "sources/p13-panel-12.png"
     },
     {
       "file": "p17-hero.jpg",
       "page": 17,
       "slot": "hero",
-      "source": "/images/cases/p07/p07-onset.jpg"
-    },
-    {
-      "file": "p18-panel-1.jpg",
-      "page": 18,
-      "slot": "panel-1",
-      "source": "sources/p07-panel-02.jpg"
-    },
-    {
-      "file": "p18-panel-2.jpg",
-      "page": 18,
-      "slot": "panel-2",
-      "source": "sources/p07-panel-06.jpg"
-    },
-    {
-      "file": "p18-panel-3.jpg",
-      "page": 18,
-      "slot": "panel-3",
-      "source": "sources/p07-panel-10.jpg"
-    },
-    {
-      "file": "p18-panel-4.jpg",
-      "page": 18,
-      "slot": "panel-4",
-      "source": "sources/p07-panel-11.jpg"
-    },
-    {
-      "file": "p18-panel-5.jpg",
-      "page": 18,
-      "slot": "panel-5",
-      "source": "sources/p07-panel-14.jpg"
-    },
-    {
-      "file": "p18-panel-6.jpg",
-      "page": 18,
-      "slot": "panel-6",
-      "source": "sources/p07-panel-24.jpg"
+      "source": "/images/p03-pnj.jpg"
     },
     {
       "file": "p19-hero.jpg",
       "page": 19,
       "slot": "hero",
-      "source": "/images/p05-buv.jpg"
+      "source": "/images/p13-maggi.jpg"
     },
     {
-      "file": "p20-panel-1.jpg",
+      "file": "p20-beat-1.png",
       "page": 20,
-      "slot": "panel-1",
-      "source": "sources/p05-panel-01.jpg"
+      "slot": "beat-1",
+      "source": "sources/p13-panel-01.png"
     },
     {
-      "file": "p20-panel-2.jpg",
+      "file": "p20-beat-2.png",
       "page": 20,
-      "slot": "panel-2",
-      "source": "sources/p05-panel-03.jpg"
+      "slot": "beat-2",
+      "source": "sources/p13-panel-02.png"
     },
     {
-      "file": "p20-panel-3.jpg",
+      "file": "p20-beat-3.png",
       "page": 20,
-      "slot": "panel-3",
-      "source": "sources/p05-panel-04.jpg"
+      "slot": "beat-3",
+      "source": "sources/p13-panel-05.png"
     },
     {
-      "file": "p20-panel-4.jpg",
+      "file": "p20-beat-4.png",
       "page": 20,
-      "slot": "panel-4",
-      "source": "sources/p05-panel-11.jpg"
+      "slot": "beat-4",
+      "source": "sources/p13-panel-07.png"
     },
     {
-      "file": "p20-panel-5.jpg",
+      "file": "p20-beat-5.png",
       "page": 20,
-      "slot": "panel-5",
-      "source": "sources/p05-panel-14.jpg"
-    },
-    {
-      "file": "p20-panel-6.jpg",
-      "page": 20,
-      "slot": "panel-6",
-      "source": "sources/p05-panel-16.jpg"
+      "slot": "beat-5",
+      "source": "sources/p13-panel-12.png"
     },
     {
       "file": "p21-hero.jpg",
       "page": 21,
       "slot": "hero",
+      "source": "/images/cases/p07/p07-onset.jpg"
+    },
+    {
+      "file": "p22-beat-1.jpg",
+      "page": 22,
+      "slot": "beat-1",
+      "source": "sources/p07-panel-02.jpg"
+    },
+    {
+      "file": "p22-beat-2.jpg",
+      "page": 22,
+      "slot": "beat-2",
+      "source": "sources/p07-panel-10.jpg"
+    },
+    {
+      "file": "p22-beat-3.jpg",
+      "page": 22,
+      "slot": "beat-3",
+      "source": "sources/p07-panel-11.jpg"
+    },
+    {
+      "file": "p22-beat-4.jpg",
+      "page": 22,
+      "slot": "beat-4",
+      "source": "sources/p07-panel-24.jpg"
+    },
+    {
+      "file": "p23-hero.jpg",
+      "page": 23,
+      "slot": "hero",
+      "source": "/images/p05-buv.jpg"
+    },
+    {
+      "file": "p24-beat-1.jpg",
+      "page": 24,
+      "slot": "beat-1",
+      "source": "sources/p05-panel-04.jpg"
+    },
+    {
+      "file": "p24-beat-2.jpg",
+      "page": 24,
+      "slot": "beat-2",
+      "source": "sources/p05-panel-06.jpg"
+    },
+    {
+      "file": "p24-beat-3.jpg",
+      "page": 24,
+      "slot": "beat-3",
+      "source": "sources/p05-panel-11.jpg"
+    },
+    {
+      "file": "p24-beat-4.jpg",
+      "page": 24,
+      "slot": "beat-4",
+      "source": "sources/p05-panel-16.jpg"
+    },
+    {
+      "file": "p24-beat-5.jpg",
+      "page": 24,
+      "slot": "beat-5",
+      "source": "sources/p05-panel-20.jpg"
+    },
+    {
+      "file": "p25-hero.jpg",
+      "page": 25,
+      "slot": "hero",
       "source": "/images/p22-draw.jpg"
     },
     {
-      "file": "p22-floor-plan.png",
-      "page": 22,
+      "file": "p26-floor-plan.png",
+      "page": 26,
       "slot": "floor-plan",
       "source": "sources/p22-floorplan-crop.png"
     },
     {
-      "file": "p22-jar-1.jpg",
-      "page": 22,
+      "file": "p26-jar-1.jpg",
+      "page": 26,
       "slot": "jar-1",
       "source": "sources/p22-jar-1.jpg"
     },
     {
-      "file": "p22-jar-2.jpg",
-      "page": 22,
+      "file": "p26-jar-2.jpg",
+      "page": 26,
       "slot": "jar-2",
       "source": "sources/p22-jar-7.jpg"
     },
     {
-      "file": "p22-jar-3.jpg",
-      "page": 22,
+      "file": "p26-jar-3.jpg",
+      "page": 26,
       "slot": "jar-3",
       "source": "sources/p22-jar-13.jpg"
     },
     {
-      "file": "p22-setup-1.jpg",
-      "page": 22,
+      "file": "p26-setup-1.jpg",
+      "page": 26,
       "slot": "setup-1",
       "source": "sources/p22-setup-0.5.jpg"
     },
     {
-      "file": "p22-setup-2.jpg",
-      "page": 22,
+      "file": "p26-setup-2.jpg",
+      "page": 26,
       "slot": "setup-2",
       "source": "sources/p22-setup-2.8.jpg"
     },
     {
-      "file": "p22-setup-3.jpg",
-      "page": 22,
+      "file": "p26-setup-3.jpg",
+      "page": 26,
       "slot": "setup-3",
       "source": "sources/p22-setup-5.2.jpg"
     },
     {
-      "file": "p23-r-tresemme.jpg",
-      "page": 23,
+      "file": "p27-r-tresemme.jpg",
+      "page": 27,
       "slot": "r-tresemme",
       "source": "/images/thumbs/p20-tres.jpg"
     },
     {
-      "file": "p23-r-belocal.jpg",
-      "page": 23,
+      "file": "p27-r-belocal.jpg",
+      "page": 27,
       "slot": "r-belocal",
       "source": "/images/p31-workflow.jpg"
     },
     {
-      "file": "p23-r-empacts.jpg",
-      "page": 23,
+      "file": "p27-r-empacts.jpg",
+      "page": 27,
       "slot": "r-empacts",
       "source": "/images/cases/p25/p25-event.jpg"
     },
     {
-      "file": "p24-card-p35.jpg",
-      "page": 24,
+      "file": "p28-card-p35.jpg",
+      "page": 28,
       "slot": "card-p35",
       "source": "/images/thumbs/p35-cover.jpg"
     },
     {
-      "file": "p24-card-p01.jpg",
-      "page": 24,
+      "file": "p28-card-p01.jpg",
+      "page": 28,
       "slot": "card-p01",
       "source": "/images/thumbs/p01-qnh.jpg"
     },
     {
-      "file": "p24-card-p07.jpg",
-      "page": 24,
+      "file": "p28-card-p07.jpg",
+      "page": 28,
       "slot": "card-p07",
       "source": "/images/thumbs/p07-boardgame.jpg"
     },
     {
-      "file": "p24-card-p13.jpg",
-      "page": 24,
+      "file": "p28-card-p13.jpg",
+      "page": 28,
       "slot": "card-p13",
       "source": "/images/thumbs/p13-maggi.jpg"
     },
     {
-      "file": "p24-card-p03.jpg",
-      "page": 24,
+      "file": "p28-card-p03.jpg",
+      "page": 28,
       "slot": "card-p03",
       "source": "/images/thumbs/p03-pnj.jpg"
     },
     {
-      "file": "p24-card-p05.jpg",
-      "page": 24,
+      "file": "p28-card-p05.jpg",
+      "page": 28,
       "slot": "card-p05",
       "source": "/images/thumbs/p05-buv.jpg"
     },
     {
-      "file": "p24-card-p02.jpg",
-      "page": 24,
+      "file": "p28-card-p02.jpg",
+      "page": 28,
       "slot": "card-p02",
       "source": "/images/thumbs/p02-hero-kv.jpg"
     },
     {
-      "file": "p24-card-p04.jpg",
-      "page": 24,
+      "file": "p28-card-p04.jpg",
+      "page": 28,
       "slot": "card-p04",
       "source": "/images/thumbs/p04-energy.jpg"
     },
     {
-      "file": "p24-card-p06.jpg",
-      "page": 24,
+      "file": "p28-card-p06.jpg",
+      "page": 28,
       "slot": "card-p06",
       "source": "/images/thumbs/p06-hapacol.jpg"
     },
     {
-      "file": "p24-card-p10.jpg",
-      "page": 24,
+      "file": "p28-card-p10.jpg",
+      "page": 28,
       "slot": "card-p10",
       "source": "/images/thumbs/p10-kim-bts.jpg"
     },
     {
-      "file": "p24-card-p18.jpg",
-      "page": 24,
+      "file": "p28-card-p18.jpg",
+      "page": 28,
       "slot": "card-p18",
       "source": "/images/p18-google-doodle-poster.jpg"
     },
     {
-      "file": "p25-card-p12.jpg",
-      "page": 25,
+      "file": "p29-card-p12.jpg",
+      "page": 29,
       "slot": "card-p12",
       "source": "/images/thumbs/p12-folk-western.jpg"
     },
     {
-      "file": "p25-card-p11.jpg",
-      "page": 25,
+      "file": "p29-card-p11.jpg",
+      "page": 29,
       "slot": "card-p11",
       "source": "/images/thumbs/p11-gnkn.jpg"
     },
     {
-      "file": "p25-card-p14.jpg",
-      "page": 25,
+      "file": "p29-card-p14.jpg",
+      "page": 29,
       "slot": "card-p14",
       "source": "/images/thumbs/p14-magazine.jpg"
     },
     {
-      "file": "p25-card-p16.jpg",
-      "page": 25,
+      "file": "p29-card-p16.jpg",
+      "page": 29,
       "slot": "card-p16",
       "source": "/images/thumbs/p16-patriotic-rap.jpg"
     },
     {
-      "file": "p25-card-p33.jpg",
-      "page": 25,
+      "file": "p29-card-p33.jpg",
+      "page": 29,
       "slot": "card-p33",
       "source": "/images/thumbs/p33-media-research.jpg"
     },
     {
-      "file": "p25-card-p22.jpg",
-      "page": 25,
+      "file": "p29-card-p22.jpg",
+      "page": 29,
       "slot": "card-p22",
       "source": "/images/thumbs/p22-accept-differences.jpg"
     },
     {
-      "file": "p25-card-p25.jpg",
-      "page": 25,
+      "file": "p29-card-p25.jpg",
+      "page": 29,
       "slot": "card-p25",
       "source": "/images/thumbs/p25-empacts.jpg"
     },
     {
-      "file": "p25-card-p26.jpg",
-      "page": 25,
+      "file": "p29-card-p26.jpg",
+      "page": 29,
       "slot": "card-p26",
       "source": "/images/thumbs/p26-iec-leaders.jpg"
     },
     {
-      "file": "p25-card-p31.jpg",
-      "page": 25,
+      "file": "p29-card-p31.jpg",
+      "page": 29,
       "slot": "card-p31",
       "source": "/images/thumbs/p31-hero.jpg"
     },
     {
-      "file": "p25-card-p17.jpg",
-      "page": 25,
+      "file": "p29-card-p17.jpg",
+      "page": 29,
       "slot": "card-p17",
       "source": "/images/thumbs/p17-flowor.jpg"
     },
     {
-      "file": "p25-card-p30.jpg",
-      "page": 25,
+      "file": "p29-card-p30.jpg",
+      "page": 29,
       "slot": "card-p30",
       "source": "/images/thumbs/p30-map-the-system.jpg"
     },
     {
-      "file": "p25-card-p20.jpg",
-      "page": 25,
+      "file": "p29-card-p20.jpg",
+      "page": 29,
       "slot": "card-p20",
       "source": "/images/thumbs/p20-tres.jpg"
     },
     {
-      "file": "p25-card-p32.png",
-      "page": 25,
+      "file": "p29-card-p32.png",
+      "page": 29,
       "slot": "card-p32",
       "source": "/images/thumbs/Press conference hero.png"
     },
     {
-      "file": "p25-card-p21.jpg",
-      "page": 25,
+      "file": "p29-card-p21.jpg",
+      "page": 29,
       "slot": "card-p21",
       "source": "/images/thumbs/p21-vinamilk.jpg"
     },
     {
-      "file": "p25-card-p34.jpg",
-      "page": 25,
+      "file": "p29-card-p34.jpg",
+      "page": 29,
       "slot": "card-p34",
       "source": "/images/thumbs/PRRE cover.jpg"
     }
@@ -1641,116 +1805,136 @@
     },
     {
       "n": 4,
-      "id": "qnh",
-      "section": "Ch.1 Unscripted TV & Formats"
-    },
-    {
-      "n": 5,
-      "id": "qnh-script",
-      "section": "Ch.1 Unscripted TV & Formats"
-    },
-    {
-      "n": 6,
-      "id": "qnh-structure",
-      "section": "Ch.1 Unscripted TV & Formats"
-    },
-    {
-      "n": 7,
       "id": "starx",
       "section": "Ch.1 Unscripted TV & Formats"
     },
     {
-      "n": 8,
+      "n": 5,
+      "id": "starx-slate",
+      "section": "Ch.1 Unscripted TV & Formats"
+    },
+    {
+      "n": 6,
+      "id": "starx-rules",
+      "section": "Ch.1 Unscripted TV & Formats"
+    },
+    {
+      "n": 7,
       "id": "starx-script",
       "section": "Ch.1 Unscripted TV & Formats"
     },
     {
-      "n": 9,
+      "n": 8,
       "id": "starx-result",
       "section": "Ch.1 Unscripted TV & Formats"
     },
     {
+      "n": 9,
+      "id": "qnh",
+      "section": "Ch.1 Unscripted TV & Formats"
+    },
+    {
       "n": 10,
+      "id": "qnh-question",
+      "section": "Ch.1 Unscripted TV & Formats"
+    },
+    {
+      "n": 11,
+      "id": "qnh-mirrors",
+      "section": "Ch.1 Unscripted TV & Formats"
+    },
+    {
+      "n": 12,
+      "id": "qnh-script",
+      "section": "Ch.1 Unscripted TV & Formats"
+    },
+    {
+      "n": 13,
+      "id": "qnh-structure",
+      "section": "Ch.1 Unscripted TV & Formats"
+    },
+    {
+      "n": 14,
       "id": "muaha",
       "section": "Ch.2 Short Film"
     },
     {
-      "n": 11,
+      "n": 15,
       "id": "muaha-script",
       "section": "Ch.2 Short Film"
     },
     {
-      "n": 12,
+      "n": 16,
       "id": "muaha-result",
       "section": "Ch.2 Short Film"
     },
     {
-      "n": 13,
+      "n": 17,
       "id": "pnj",
       "section": "Ch.2 Short Film"
     },
     {
-      "n": 14,
+      "n": 18,
       "id": "pnj-script",
       "section": "Ch.2 Short Film"
     },
     {
-      "n": 15,
+      "n": 19,
       "id": "maggi",
       "section": "Ch.3 TVC"
     },
     {
-      "n": 16,
+      "n": 20,
       "id": "maggi-board",
       "section": "Ch.3 TVC"
     },
     {
-      "n": 17,
+      "n": 21,
       "id": "cleaning",
       "section": "Ch.3 TVC"
     },
     {
-      "n": 18,
+      "n": 22,
       "id": "cleaning-board",
       "section": "Ch.3 TVC"
     },
     {
-      "n": 19,
+      "n": 23,
       "id": "buv",
       "section": "Ch.3 TVC"
     },
     {
-      "n": 20,
+      "n": 24,
       "id": "buv-board",
       "section": "Ch.3 TVC"
     },
     {
-      "n": 21,
+      "n": 25,
       "id": "littleme",
       "section": "Ch.4 Experience"
     },
     {
-      "n": 22,
+      "n": 26,
       "id": "littleme-journey",
       "section": "Ch.4 Experience"
     },
     {
-      "n": 23,
+      "n": 27,
       "id": "research",
       "section": "Research behind the writing"
     },
     {
-      "n": 24,
+      "n": 28,
       "id": "archive",
       "section": "All Work"
     },
     {
-      "n": 25,
+      "n": 29,
       "id": "archive-2",
       "section": "All Work"
     },
     {
-      "n": 26,
+      "n": 30,
       "id": "contact",
       "section": "Contact"
     }

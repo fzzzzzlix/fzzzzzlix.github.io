@@ -23,14 +23,17 @@ import re
 html = open(os.path.join(HERE, "print.html")).read()
 import html as H
 words_after = sum(len(re.findall(r"\w+", H.unescape(re.sub(r"<[^>]+>", " ", b)))) for b in re.findall(r'<main class="sheet-body">(.*?)</main>', html, re.S))
-head_extra = [f"- Words on the page: {WORDS_BEFORE} before revision 3, {words_after} after", "", "## Page map", ""]
+head_extra = [f"- Words on the page: {WORDS_BEFORE} in the 35-page edition, {words_after} now", "", "## Page map", ""]
 for pg in data["pages"]:
     head_extra.append(f"- {pg['n']}: {pg['id']} ({pg['section']})")
 head_extra += ["", "## Margin annotations on script and storyboard pages, for review", ""]
 head_extra += [f"- Page {n['page']}: {n['text']}" for n in data.get("notes", [])]
+head_extra += ["", "## [IMAGE] placeholders for Canva", ""]
+head_extra += [f"- Page {x['page']}: [IMAGE: {x['desc']}]" for x in data.get("placeholders", [])]
+head_extra += ["", "## Story-strip hero panels (my picks, swap in Canva if you prefer)", ""]
+head_extra += [f"- Page {x['page']}: {x['src']}" for x in data.get("heroes", [])]
 head_extra += ["", "## Content not placed in this edition", "",
-  "- StarX format lab (three product lines) and the Sunday We Vibe rounds table",
-  "- Bếp Nhà Haha beat-by-beat lists beyond 2.2, 3.5, 3.6, and the act breaks",
+  "- Bếp Nhà Haha beat-by-beat lists beyond those named on pages 10 to 13",
   "- Core skills page, Overview page (stats and differentiator), chapter divider descriptor lines",
   "- Mùa Hạ cameo note; BUV creative-idea slide; Little Me team photo and leadership text",
   "- Map 01 photo set (except the scoring sheet and drone shot); MAGGI research stats (74, 82, 15)",

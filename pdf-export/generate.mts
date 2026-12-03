@@ -152,7 +152,7 @@ const note = (text: string) => { NOTES.push({ page: current, text }); return md(
 /* ------------------------------------------------------------------ */
 /* Forms (chapters), status tags                                       */
 /* ------------------------------------------------------------------ */
-type Status = "Produced" | "Aired" | "Filmed, unreleased" | "Spec script" | "Pitch" | "Academic brief" | "Award";
+type Status = "Produced" | "Aired" | "Filmed, unreleased" | "Spec script" | "Pitch" | "Academic brief" | "Award" | "Founded";
 const tag = (s: Status, cls = "") => `<span class="status ${cls}">${esc(s)}</span>`;
 const FORMS = [
   { id: "ch1", name: "Unscripted TV & Formats", line: "Rules, segments, and run-of-show that make real people worth watching." },
@@ -161,8 +161,8 @@ const FORMS = [
   { id: "ch4", name: "Experience", line: "A physical space written as a visitor’s story." },
 ];
 const CASES: { id: string; form: string; title: string; status: Status }[] = [
-  { id: "qnh", form: "ch1", title: "Bếp Nhà Haha Gặp Bếp Cung Đình", status: "Spec script" },
   { id: "starx", form: "ch1", title: "StarX", status: "Produced" },
+  { id: "qnh", form: "ch1", title: "Bếp Nhà Haha Gặp Bếp Cung Đình", status: "Spec script" },
   { id: "muaha", form: "ch2", title: "Mùa Hạ Của Chúng Tôi", status: "Award" },
   { id: "pnj", form: "ch2", title: "PNJ Mùa Cưới 2024", status: "Pitch" },
   { id: "maggi", form: "ch3", title: "MAGGI Recipe Solution", status: "Academic brief" },
@@ -197,9 +197,9 @@ page("about", "About", "bone", () => `
     <p class="hook-cite">Bếp Nhà Haha Gặp Bếp Cung Đình, Hồi 2.2</p>
     <p class="hook-line">I write formats, scripts, and the rules that make real people worth watching.</p>
     <ul class="credits">
-      <li>${a("muaha", `<span class="c-role">Sole script writer, co-director</span><span class="c-title">Mùa Hạ Của Chúng Tôi</span>${tag("Award")}`)}</li>
       <li>${a("starx", `<span class="c-role">Creative Lead and Format Developer</span><span class="c-title">StarX</span>${tag("Produced")}`)}</li>
       <li>${a("qnh", `<span class="c-role">Script writer</span><span class="c-title">Bếp Nhà Haha Gặp Bếp Cung Đình</span>${tag("Spec script")}`)}</li>
+      <li>${a("muaha", `<span class="c-role">Sole script writer, co-director</span><span class="c-title">Mùa Hạ Của Chúng Tôi</span>${tag("Award")}`)}</li>
     </ul>
     <p class="hook-id">Felix Phan (Nguyễn Phan Thục Hương), Scriptwriter &amp; Format Developer. They/them. Ho Chi Minh City &amp; Hanoi.</p>
   </div>
@@ -214,7 +214,7 @@ page("write", "What I write", "bone", () => "%%WRITE%%", 1, "What I write");
 /* ================================================================== */
 function opener(o: {
   id: string; title: string; role: string; logline: string; rows: [string, string][];
-  image: string; fit?: "cover" | "pad"; extra?: string;
+  image: string; fit?: "cover" | "pad"; extra?: string; big?: string; bigLabel?: string; bigCls?: string; caption?: string;
 }) {
   const c = caseOf(o.id), f = formOf(o.id);
   const firstOfForm = CASES.find((x) => x.form === c.form)!.id === o.id;
@@ -225,11 +225,13 @@ function opener(o: {
     <p class="op-head"><span class="op-chapter">Chapter ${f.id.slice(2)}, ${esc(f.name)}</span>${tag(c.status, "on-wine")}</p>
     <h1>${md(o.title)}</h1>
     <p class="op-role">${md(o.role)}</p>
-    <p class="op-logline">${md(o.logline)}</p>
+    ${o.bigLabel ? `<p class="op-step">${esc(o.bigLabel)}</p>` : ""}${o.big ? `<p class="op-big ${o.bigCls ?? ""}">${md(o.big)}</p>` : ""}
+    <p class="op-logline${o.big && o.bigCls ? " plain" : ""}">${md(o.logline)}</p>
     ${meta(o.rows)}
     ${o.extra ?? ""}
   </div>
   ${img(o.image, "hero", 640, 672, o.fit ?? "cover", o.title.replace(/\*/g, ""), "bleed")}
+  ${o.caption ? `<p class="op-caption">${esc(o.caption)}</p>` : ""}
 </div>`, 2, o.title.replace(/\*/g, ""));
 }
 
@@ -238,12 +240,15 @@ function opener(o: {
  * margin, each note on the row of the line it names.
  */
 type Row = { html: string; n?: string };
-function scriptPage(id: string, caseId: string, head: string, rows: Row[], foot = "", title = "Script") {
+const num = (k: number) => `<span class="cnum">${k}</span>`;
+function scriptPage(id: string, caseId: string, head: string, rows: Row[], foot = "", title = "Script", pre = "") {
+  let k = 0;
   page(id, sectionOf(caseId), "bone", () => `
 <div class="script-page">
+  ${pre}
   <p class="step sp-head">${md(head)}</p>
   <div class="sp-grid">
-    ${rows.map((r) => `<div class="sp-line">${r.html}</div><div class="sp-note">${r.n ? `<p>${note(r.n)}</p>` : ""}</div>`).join("")}
+    ${rows.map((r) => { const n = r.n ? ++k : 0; return `<div class="sp-line">${n ? `<span class="sp-num">${num(n)}</span>` : ""}${r.html}</div><div class="sp-note">${n ? `<p>${num(n)}${note(r.n!)}</p>` : ""}</div>`; }).join("")}
   </div>
   ${foot}
 </div>`, 3, title);
@@ -255,6 +260,29 @@ const PA = (t: string) => `<p class="paren">${esc(t)}</p>`;
 const DI = (t: string) => `<p class="dia">${md(t)}</p>`;
 const TR = (t: string) => `<p class="trans">${esc(t)}</p>`;
 const CARD = (t: string) => `<p class="card">${esc(t)}</p>`;
+
+/* Image placeholders: Felix places these in Canva. Listed in the report. */
+const PLACEHOLDERS: { page: number; desc: string }[] = [];
+const ph = (desc: string, w: number, h: number, cls = "") => { PLACEHOLDERS.push({ page: current, desc }); return `<div class="ph ${cls}" style="width:${w}px;height:${h}px"><span>[IMAGE: ${esc(desc)}]</span></div>`; };
+
+/** Storyboard as a story strip: one column per beat, hero panel, line, action, numbered note. */
+type Beat = { k: string; en: string; range: string; src: string; who?: string; line?: string; action: string; n: string };
+const HEROES: { page: number; src: string }[] = [];
+function storyPage(id: string, caseId: string, story: string, beats: Beat[], fullLabel: string, fullDesc: string, fit: "cover" | "contain") {
+  const gap = 14, w = Math.floor((1168 - gap * (beats.length - 1)) / beats.length), h = Math.round(w * 0.66);
+  page(id, sectionOf(caseId), "bone", () => `
+<p class="story"><span>The story in one sentence:</span> ${md(story)}</p>
+<div class="beats" style="grid-template-columns:repeat(${beats.length},${w}px)">
+  ${beats.map((b, i) => { HEROES.push({ page: current, src: b.src }); return `<div class="beat">
+    <p class="b-bar"><b>${esc(b.k)}</b><span class="r">${esc(b.range)}</span><span class="en2">${esc(b.en)}</span></p>
+    <div class="hp" style="height:${h}px">${img(b.src, `beat-${i + 1}`, w, h, fit, `${b.en}, ${b.range}`, "hero-panel")}</div>
+    <p class="b-line">${b.line ? `${b.who ? `<b>${esc(b.who)}</b>` : ""}${md(b.line)}` : `<span class="none">No dialogue</span>`}</p>
+    <p class="b-act">${md(b.action)}</p>
+    <p class="b-note">${num(i + 1)}${note(b.n)}</p>
+  </div>`; }).join("")}
+</div>
+<div class="full">${ph(fullDesc, 1168, 52, "filmstrip")}<p class="full-k">${esc(fullLabel)}</p></div>`, 3, "Story strip");
+}
 
 /** Storyboard as script: six panels in a 3 x 2 grid, each with its retyped scene text. */
 type Panel = { src: string; slug: string; action: string; vo?: string; who?: string };
@@ -278,68 +306,70 @@ function boardPage(id: string, caseId: string, head: string, panels: Panel[], no
 /* ================================================================== */
 const p35 = byId.P35, p01 = byId.P01;
 
-/* --- Bếp Nhà Haha (QNH) --- */
+/* --- StarX (lead case) --- */
 opener({
-  id: "qnh", title: "Bếp Nhà Haha Gặp Bếp Cung Đình", role: p01.role,
-  logline: "“Khi sự cảm ơn trở thành một cú scan, làm sao giữ được cử chỉ của con người?”",
-  rows: [["Format", "Ăn uống, talkshow, travel; unscripted episode for Quán Nhà Haha"], ["Setting", "Một ngày trên sông Hương, Huế"], ["Year", p01.year]],
-  image: REAL_IMAGES.P01.src,
-});
-
-scriptPage("qnh-script", "qnh", "Script: Hồi 2.2 and 3.5, from the episode treatment", [
-  { html: SL("HỒI 2.2, KHOANG NHẠC, CHIỀU") + AC("Rhymastic được giao nhịp Nhã nhạc. Anh thử map nó như một beat hiện đại, fail."), n: "A modern ear meets a court rhythm: the conflict is tempo, not personality." },
-  { html: CH("RHYMASTIC") + DI("Nhạc của em luôn có drop, có hook. Nhạc của bác đi đâu?") },
-  { html: CH("NGHỆ NHÂN") + DI("Nhạc của bác không đi đâu cả. Nhạc của bác đợi."), n: "The episode’s theme lands in one line, given to the elder, not the host." },
-  { html: AC("Rhymastic im một lúc."), n: "The scene ends on a silence: the cast member learns rather than wins." },
-  { html: SL("HỒI 3.5, THUYỀN RỒNG GIỮA SÔNG HƯƠNG, ĐÊM") + AC("Duy Khánh giới thiệu khoảnh khắc bông hoa. Anh KHÔNG nói “scan QR tip cho nghệ nhân”.") },
-  { html: CH("DUY KHÁNH") + DI("Đêm nay, nếu tiếng nhạc làm bạn muốn nói điều gì đó, hãy cài bông hoa này, và quét cái mã nhỏ sau cánh hoa. Bông hoa là cho bác. Mã là cho ngân hàng. Cảm ơn ai cần được cảm ơn."), n: "The sponsor beat is written as a gesture: two short sentences split the thanks from the transaction." },
-  { html: AC("Khách đầu tiên đứng dậy, cầm bông hoa, trao tận tay nghệ nhân. Camera bắt: gesture vật lý trao tay (long beat). Sau đó scan QR."), n: "Hold on the hand-over; the scan comes after, never before." },
-], "", "Script");
-
-const acts = [
-  { t: "Hồi 1: Nhịp sai", when: "Sáng đến trưa, bến thuyền", beat: "Cast nhận ra hôm nay là test, không phải tour." },
-  { t: "Hồi 2: Học cách tiếp đãi, không phải trình diễn", when: "Chiều, bếp trên thuyền và khoang nhạc", beat: "Cast quyết định không dùng QR standee. Họ sẽ giữ bông hoa vật lý." },
-  { t: "Hồi 3: Một cử chỉ mới, không phải chiêu thức mới", when: "Hoàng hôn đến đêm, thuyền Rồng", beat: "BCN hát bốn câu thank-you ngắn, dựa trên câu nhạc nghệ nhân dạy. Không thuyết giáo. Cut to black." },
-];
-const ARC = [
-  { k: "Problem", t: "Cast muốn giúp khách thể hiện sự cảm ơn nghệ nhân." },
-  { k: "Bad solution", t: "QR standee ở cửa thuyền. Nghệ nhân: “Nó giống thanh toán hóa đơn.”" },
-  { k: "Better solution", t: "Bông hoa vật lý, mã QR nhỏ gắn phía sau cánh hoa." },
-  { k: "Brand role", t: "Logo VCB chỉ hiện ở góc khi mã được quét, không trước." },
-];
-page("qnh-structure", sectionOf("qnh"), "bone", () => `
-<h2 class="page-title">Three acts, one day on the river</h2>
-<div class="acts-row">${acts.map((ac) => `<div><h3>${esc(ac.t)}</h3><p class="tag">${esc(ac.when)}</p><p class="act-break">${esc(ac.beat)}</p></div>`).join("")}</div>
-<h2 class="page-title second">The sponsor as an arc, not an end tag</h2>
-<div class="arc-steps">${ARC.map((s, i) => `<div class="arc-step${i === ARC.length - 1 ? " last" : ""}"><p class="k">${esc(s.k)}</p><p>${esc(s.t)}</p></div>${i < ARC.length - 1 ? `<span class="arc-arrow">→</span>` : ""}`).join("")}</div>`, 3, "Structure and sponsor arc");
-
-/* --- StarX --- */
-opener({
-  id: "starx", title: "StarX", role: p35.role,
-  logline: "Ordinary people, no scripted emotion: the rules do all the work.",
-  rows: [["Team", "Three-person founding team"], ["Format", "Sunday We Vibe, a weekly sports show; League Map 01, a two-day live event"], ["Year", p35.year]],
+  id: "starx", title: "StarX", role: "Creative Lead & Format Developer, founding team",
+  big: "“Ai cũng có thể là người đỉnh nhất của một trò chưa ai từng chơi.”", bigCls: "italic",
+  logline: "A format studio built on one rule: ordinary people, no scripted emotion. The game does all the work.",
+  rows: [["What I did", "Format development, gameplay and rules, episode scripts, production planning, brand identity"], ["Slate", "5 formats: 1 produced, 1 filmed, 3 in pitch"], ["Year", "2026"]],
   image: starx.map01.event.photos[1].src,
 });
 
+const SLATE: { name: string; type: string; status: Status; log: string; rule: string }[] = [
+  { name: "League Map 01: Hồ Tràm", type: "Team tournament", status: "Produced", log: "13 players, 4 teams, 13 games, 48 hours.", rule: "Every team has three locked roles, Leader, Operator, Media Creator, so every player owns a job on camera." },
+  { name: "Sunday We Vibe", type: "Weekly sports show", status: "Filmed, unreleased", log: "A pickleball show where nobody has played the game before.", rule: "You write your opponent’s line-up. They decide who plays which number." },
+  { name: "Map 02: Tái Hoang Dã", type: "League map, Cát Tiên", status: "Pitch", log: "Cát Tiên, 2010: Vietnam’s last Javan rhino died here. In the same park, 60 Siamese crocodiles came home.", rule: "Teams build a rescue file for one species. Mistakes can’t be erased: they follow the team to a fireside council that decides release or rehab." },
+  { name: "Mật Mã Di Sản", type: "Heritage race", status: "Pitch", log: "A non-violent Squid Game meets The Amazing Race, inside Vietnam’s heritage.", rule: "Gen Z gets five minutes of tech, Gen Y five minutes with locals, then every resource locks. They can only crack the code together." },
+  { name: "Đêm Tiệc Mặt Nạ", type: "Mystery role-play", status: "Pitch", log: "Twenty years after a masked party in Đà Lạt, ten heirs return to find who brought their families down, before the reporter among them publishes.", rule: "No murder. A public countdown runs to publication; accuse the reporter wrongly and your family pays." },
+];
+page("starx-slate", sectionOf("starx"), "bone", () => `
+<h2 class="page-title">Five formats, one question</h2>
+<p class="sub">Every format starts from the same question: what rule makes ordinary people worth watching?</p>
+<div class="slate">${SLATE.map((s) => `<div class="sl-card"><p class="sl-type">${esc(s.type)}</p><h3>${esc(s.name)}</h3><p>${tag(s.status)}</p><p class="sl-log">${esc(s.log)}</p><p class="sl-rule"><b>The rule:</b> ${esc(s.rule)}</p></div>`).join("")}</div>`, 3, "Format slate");
+
+const GAME = [
+  "Each team writes a line-up for the other: “Number 1 plays round 1, number 2 plays round 2…”",
+  "The other team secretly decides who is number 1, 2, 3.",
+  "Viewers play along: guess who each number is.",
+  "Identities are revealed only at the end, seconds before the winner.",
+];
+const ROUNDS = [["1", "Teach the audience the guessing game"], ["2", "A hard choice: change tactics or hold"], ["3", "The cost of that choice shows"], ["4", "Final decision, highest pressure"], ["5", "The decider"]];
+const SHOT = ["Substitution", "Guess the number", "First rally", "Highlight", "Change or hold"];
+page("starx-rules", sectionOf("starx"), "bone", () => `
+<h2 class="page-title">Rules that write the story</h2>
+<p class="sub">Đọc vị đối thủ, Sunday We Vibe EP01</p>
+<div class="dd">
+  <div><p class="step">The game</p><ol class="game">${GAME.map((g) => `<li>${esc(g)}</li>`).join("")}</ol>
+    <p class="callout">Every player is both a chess piece and an unknown.</p></div>
+  <div><p class="step">What each round does for the story</p>
+    <table class="data rounds"><thead><tr><th>Ván (round)</th><th>Story job</th></tr></thead><tbody>${ROUNDS.map(([r, j]) => `<tr><td>${r}</td><td>${esc(j)}</td></tr>`).join("")}</tbody></table></div>
+</div>
+<p class="step shot-k">Every round, shot the same way</p>
+<div class="shot-strip">${SHOT.map((s, i) => `<span class="box">${esc(s)}</span>${i < SHOT.length - 1 ? `<span class="arc-arrow">→</span>` : ""}`).join("")}</div>
+${quote("The rules are the script. Players supply the emotion.")}`, 3, "Rules that write the story");
+
+const EP_BAR: [string, string, string, number][] = [["Hồi 1: Mở màn", "Opening", "3 phút", 3], ["Hồi 2: Năm ván đấu", "Five rounds", "~20 phút", 20], ["Hồi 3: Lộ diện", "The reveal", "5 phút", 5], ["Hồi phục", "Wind-down", "3–4 phút", 3.5]];
 scriptPage("starx-script", "starx", "Script: Sunday We Vibe EP01, from the production pack", [
   { html: SL("HỒI 1: MỞ MÀN, COLD OPEN") + AC("Highlight nóng nhất của chính trận này: cắt dồn dập, không lộ ai thắng."), n: "Cold open cut from this episode’s own climax, with the winner hidden." },
-  { html: CH("HOST JEREMY (V.O.)") + DI("Sẽ thế nào nếu bạn trở thành người giỏi nhất của một trò chưa ai từng chơi? Không có người chơi mẫu nào để học theo? Chúng tôi làm điều đó tại STARX: chinh phục những thử thách chưa từng có."), n: "The opening question is the brand promise: anyone can be best at a game nobody has played." },
-  { html: AC("Host Jeremy phổ biến luật.") + CH("HOST JEREMY") + DI("Vậy nên trận này không chỉ đấu kỹ năng thể thao. Nó đấu cái đầu. Ai cao tay hơn ai."), n: "The rules briefing ends on one line the audience can repeat." },
-  { html: SL("HỒI 3: LỘ DIỆN VÀ KẾT QUẢ") + AC("Trước khi công bố đội thắng, từng người chơi bước ra.") + CH("NGƯỜI CHƠI") + DI("Xin chào, mình là [Tên], và mình là số [X] của Đội [màu]."), n: "Two payoffs in one beat: who each number was, then who won, so the emotion does not cool." },
-  { html: SL("HỒI PHỤC VÀ KẾT") + CH("V.O.") + DI("Xem đến đây rồi thì bạn không phải là khán giả nữa. Ở STARX không có ranh giới giữa người chơi và người xem, chỉ có người chơi và người chưa chơi. Sunday tới, bạn ở đâu?"), n: "The call to action recasts viewers as players who have not played yet, instead of “follow, subscribe”." },
-], "", "Script");
+  { html: CH("HOST JEREMY (V.O.)") + DI("Sẽ thế nào nếu bạn trở thành người giỏi nhất của một trò chưa ai từng chơi? Chúng tôi làm điều đó tại STARX: chinh phục những thử thách chưa từng có."), n: "The opening question is the brand promise: anyone can be best at a game nobody has played." },
+  { html: CH("HOST JEREMY") + DI("Vậy nên trận này không chỉ đấu kỹ năng thể thao. Nó đấu cái đầu. Ai cao tay hơn ai."), n: "The rules briefing ends on one line the audience can repeat." },
+  { html: SL("HỒI 3: LỘ DIỆN VÀ KẾT QUẢ") + CH("NGƯỜI CHƠI") + DI("Xin chào, mình là [Tên], và mình là số [X] của Đội [màu]."), n: "Two payoffs in one beat: who each number was, then who won, so the emotion does not cool." },
+  { html: SL("HỒI PHỤC VÀ KẾT") + CH("V.O.") + DI("Ở STARX không có ranh giới giữa người chơi và người xem, chỉ có người chơi và người chưa chơi. Sunday tới, bạn ở đâu?"), n: "The call to action recasts viewers as players who have not played yet." },
+], "", "Script", `
+<div class="sp-pre">
+  <div class="ritual"><p class="ritual-k">Ritual line, read at the top of every episode</p><p class="ritual-l">“Chưa ai từng chinh phục sàn đấu này, vậy nên hôm nay, ai cũng có thể là người đỉnh nhất.”</p></div>
+  <div class="ep-wrap"><p class="ritual-k">Episode structure</p><div class="ep-bar">${EP_BAR.map(([h, en, t, w]) => `<div style="flex:${w}"><b>${esc(h)}</b><i>${esc(en)}</i><span>${esc(t)}</span></div>`).join("")}</div></div>
+</div>`);
 
-const EP_BAR: [string, string, number][] = [["Hồi 1: Mở màn", "3 phút", 3], ["Hồi 2: Năm ván đấu", "~20 phút", 20], ["Hồi 3: Lộ diện", "5 phút", 5], ["Hồi phục", "3–4 phút", 3.5]];
 page("starx-result", sectionOf("starx"), "bone", () => `
 <div class="split result sxr">
   <div class="col-text">
     <h2 class="page-title">What Map 01 gave us</h2>
-    <p>48 hours in Hồ Tràm: fifteen players, four teams, three locked roles per team (Leader, Operator, Media Creator), and thirteen games.</p>
-    ${stats([{ value: "10/10", label: "players would come back" }], "one")}
-    <p>The one weak score was mine: explaining the rules. So the next map got a one-page rule card per game, locked before play.</p>
+    <p>48 hours in Hồ Tràm: 13 players, 4 teams, three locked roles per team, 13 games.</p>
+    ${stats([{ value: "8.5/10", label: "overall" }, { value: "10 of 10", label: "survey respondents would come back (10 of 13 players answered)" }, { value: "3.4/5", label: "for explaining the rules: the weakest score, and mine" }], "three")}
+    <p class="step">So Map 02 changed</p>
+    <ul class="changes"><li>One-page rule card per game</li><li>Playtest on the recce, never change rules mid-game</li><li>Fixed 60-second briefing</li><li>Scores announced right after each game</li></ul>
     ${quote("Write rules to be heard, not read.")}
-    <p class="step">Sunday We Vibe EP01, episode structure</p>
-    <div class="ep-bar">${EP_BAR.map(([h, t, w]) => `<div style="flex:${w}"><b>${esc(h)}</b><span>${esc(t)}</span></div>`).join("")}</div>
   </div>
   <div class="col-media result-media sx">
     ${img("sources/p35-rule-card-crop.png", "rule-card", 384, 420, "contain", "Rule card: Đọc vị đối thủ", "doc-img")}
@@ -351,6 +381,84 @@ page("starx-result", sectionOf("starx"), "bone", () => `
     </div>
   </div>
 </div>`, 3, "Result");
+
+/* --- Bếp Nhà Haha (QNH) --- */
+opener({
+  id: "qnh", title: "Bếp Nhà Haha Gặp Bếp Cung Đình", role: "Script writer, self-initiated episode treatment",
+  bigLabel: "The heritage problem",
+  big: "Nhã nhạc became Vietnam’s first UNESCO intangible heritage in 2003. The prestige never paid the musicians, and the ritual audiences used to thank them with needs cash nobody carries anymore.",
+  logline: "A loud, modern cast must host one night of Huế court ritual on the Perfume River, and keep alive the gesture that thanks the musicians.",
+  rows: [["Format", "Food, talk and travel, unscripted; spec episode for Quán Nhà Haha"], ["Setting", "Thuyền Rồng, sông Hương, one day"], ["Sponsor", "VCB DigiBank (proposed)"], ["Year", "2026"]],
+  image: REAL_IMAGES.P01.src, caption: "Key art from the original show. Episode concept is my own spec.",
+});
+
+const QCOLS = [
+  ["Di sản", "Heritage", "Nhã nhạc cung đình: UNESCO, 2003. Global prestige, fragile livelihoods for the artisans who keep it."],
+  ["Nghi thức", "Ritual", "Hoa cài tiền: audiences pinned a little money to a flower and handed it to the musician. “Tiền là phụ, hoa là chính.”"],
+  ["Đời sống mới", "A new way of life", "2026: Vietnam pays by QR. The ritual has no cash left to carry it."],
+];
+page("qnh-question", sectionOf("qnh"), "bone", () => `
+<h2 class="page-title">From a heritage problem to a question</h2>
+<div class="qcols">${QCOLS.map(([vi, en, t]) => `<div><p class="vi">${esc(vi)}</p><p class="en">${esc(en)}</p><p>${esc(t)}</p></div>`).join("")}</div>
+<div class="q-boxes">
+  <div class="q-box wrong"><p class="vi">Câu hỏi sai (đã loại)</p><p class="en">The wrong question, dropped</p><p class="q"><s>“Làm sao tip cho nghệ nhân khi không có tiền mặt?”</s></p><p class="qn">Transactional. It leads to a quick product placement, not a story.</p></div>
+  <div class="q-box right"><p class="vi">Câu hỏi đúng</p><p class="en">The right question</p><p class="q">“Khi sự cảm ơn trở thành một cú scan, làm sao giữ được cử chỉ của con người?”</p><p class="qn">Bigger, emotional, and it opens a real episode arc.</p></div>
+</div>
+<p class="theme-line">Công nghệ không thay thế nghi thức. Nó giúp nghi thức tiếp tục sống trong một đời sống mới.</p>
+<p class="guard">Never frame the artisans as asking for money. The bank is infrastructure for the ritual, not the artisans’ rescuer.</p>`, 3, "From a heritage problem to a question");
+
+const QUAL = [["Restraint", "Loud"], ["Precision", "Fast"], ["Layering", "Improvised"], ["Patience", "Unable to wait"]];
+const CAST = [
+  ["Jun Phạm", "Hears “không cần thêm gia vị, chỉ cần đợi”, and actually waits.", "2.1"],
+  ["Ngọc Thanh Tâm", "Ruins the bánh bèo; the artisan silently makes it again; her second try is right.", "2.1"],
+  ["Rhymastic", "Tries to map court rhythm as a beat, and is taught “Nhạc của bác đợi.”", "2.2"],
+  ["Bùi Công Nam", "Learns one phrase on the đàn tranh and turns it into four lines of thanks.", "2.5, 3.7"],
+  ["Duy Khánh", "Hosts the night with no script: one cultural note, one dish, one invitation to the flower.", "2.3, 3.4"],
+];
+page("qnh-mirrors", sectionOf("qnh"), "bone", () => `
+<h2 class="page-title">Two mirrors: the kitchen and the court</h2>
+<p class="m-top">Món Huế and Nhã nhạc share four qualities: restraint, precision, layering, patience. The cast has the opposite: loud, fast, improvised, unable to wait. The conflict isn’t cast vs heritage. The cast has to slow down.</p>
+<div class="mirrors">
+  <div class="mirror">
+    <div class="m-side k"><b>Kitchen</b><span>Món Huế</span></div>
+    <p class="m-h">Shared quality</p>
+    <div class="m-side c"><b>Court music</b><span>Nhã nhạc</span></div>
+    <p class="m-h">The cast</p>
+    ${QUAL.map(([q, o]) => `<p class="m-q">${q}</p><p class="m-o">${o}</p>`).join("")}
+  </div>
+  <div class="cast">
+    <p class="step">Five cast, five designed scenes</p>
+    ${CAST.map(([n, t, s]) => `<p class="c-row"><b>${esc(n)}</b><span class="c-t">${esc(t)}</span><span class="c-s">${esc(s)}</span></p>`).join("")}
+    <p class="m-note">“Đợi” appears in the kitchen and in the music: the mirror, made literal.</p>
+  </div>
+</div>`, 3, "Two mirrors");
+
+scriptPage("qnh-script", "qnh", "Script: Hồi 2.2 and 3.5, from the episode treatment", [
+  { html: SL("HỒI 2.2, KHOANG NHẠC, CHIỀU") + AC("Rhymastic được giao nhịp Nhã nhạc. Anh thử map nó như một beat hiện đại, fail."), n: "A modern ear meets a court rhythm: the conflict is tempo, not personality." },
+  { html: CH("RHYMASTIC") + DI("Nhạc của em luôn có drop, có hook. Nhạc của bác đi đâu?") },
+  { html: CH("NGHỆ NHÂN") + DI("Nhạc của bác không đi đâu cả. Nhạc của bác đợi."), n: "“Đợi” echoes Jun’s lesson in the kitchen (2.1): the episode’s theme said twice, by two elders." },
+  { html: AC("Rhymastic im một lúc."), n: "The scene ends on a silence: the cast member learns rather than wins." },
+  { html: SL("HỒI 3.5, THUYỀN RỒNG GIỮA SÔNG HƯƠNG, ĐÊM") + AC("Duy Khánh giới thiệu khoảnh khắc bông hoa. Anh KHÔNG nói “scan QR tip cho nghệ nhân”.") },
+  { html: CH("DUY KHÁNH") + DI("Đêm nay, nếu tiếng nhạc làm bạn muốn nói điều gì đó, hãy cài bông hoa này, và quét cái mã nhỏ sau cánh hoa. Bông hoa là cho bác. Mã là cho ngân hàng. Cảm ơn ai cần được cảm ơn."), n: "The sponsor beat is written as a gesture: two short sentences split the thanks from the transaction." },
+  { html: AC("Khách đầu tiên đứng dậy, cầm bông hoa, trao tận tay nghệ nhân. Camera bắt: gesture vật lý trao tay (long beat). Sau đó scan QR."), n: "Hold on the hand-over; the scan comes after, never before." },
+], "", "Script");
+
+const acts = [
+  { t: "Hồi 1: Nhịp sai", en: "The Wrong Rhythm", when: "Sáng đến trưa, bến thuyền", beat: "Cast realises today is a test, not a tour." },
+  { t: "Hồi 2: Học cách tiếp đãi, không phải trình diễn", en: "Learning to Host, Not Perform", when: "Chiều, bếp trên thuyền và khoang nhạc", beat: "Cast rejects the QR standee and keeps the physical flower." },
+  { t: "Hồi 3: Một cử chỉ mới, không phải chiêu thức mới", en: "A New Gesture, Not a Gimmick", when: "Hoàng hôn đến đêm, thuyền Rồng", beat: "BCN sings four lines of thanks. No preaching. Cut to black." },
+];
+const ARC = [
+  { k: "Bad fix (2.4)", t: "QR standee at the door. Nghệ nhân: “Nó giống thanh toán hóa đơn.”" },
+  { k: "The ritual (2.5)", t: "The oldest artisan tells BCN about hoa cài tiền: the flower was the point." },
+  { k: "Decision (2.6)", t: "Keep the physical flower. Put a small QR behind the petal." },
+  { k: "Brand moment (3.6)", t: "Hand-over first, scan after. VCB logo appears only at the scan." },
+];
+page("qnh-structure", sectionOf("qnh"), "bone", () => `
+<h2 class="page-title">Three acts, one day on the river</h2>
+<div class="acts-row">${acts.map((ac) => `<div><h3>${esc(ac.t)}</h3><p class="act-en">${esc(ac.en)}</p><p class="tag">${esc(ac.when)}</p><p class="act-break">${esc(ac.beat)}</p></div>`).join("")}</div>
+<h2 class="page-title second">The ritual decides where the brand goes</h2>
+<div class="arc-steps">${ARC.map((s, i) => `<div class="arc-step${i === ARC.length - 1 ? " last" : ""}"><p class="k">${esc(s.k)}</p><p>${esc(s.t)}</p></div>${i < ARC.length - 1 ? `<span class="arc-arrow">→</span>` : ""}`).join("")}</div>`, 3, "Structure and sponsor arc");
 
 /* ================================================================== */
 /* Ch.2 Short Film                                                     */
@@ -412,9 +520,9 @@ const p07s = SUPPORTING_CASES.P07, p05s = SUPPORTING_CASES.P05;
 
 current = pages.length + 1; /* so frame() records the opener's page */
 opener({
-  id: "maggi", title: "MAGGI Recipe Solution", role: p13.role,
+  id: "maggi", title: "MAGGI Recipe Solution", role: "Researcher, then scriptwriter & storyboard",
   logline: frame("At year’s end, an office worker worn out by work runs into a friend just home from abroad, who shows her the small secret behind every braised dish."),
-  rows: [["Format", "30-second ITVC for Tết 2026"], ["Year", p13.year]],
+  rows: [["Format", "30-second iTVC for Tết 2026"], ["Year", p13.year]],
   image: REAL_IMAGES.P13.src, fit: "pad",
   extra: `<p class="op-step">The insight, from 755 coded comments</p>
   <div class="insight-strip">
@@ -424,20 +532,13 @@ opener({
   </div>`,
 });
 
-boardPage("maggi-board", "maggi", "The script is the storyboard: 12 scenes, 30 seconds. Six shown, lines retyped.", [
-  { src: "sources/p13-panel-01.png", slug: "SCENE 1 (3s), HCMC STREET, DUSK", action: "A rides home wearily. Distant office voices.", vo: "Deadline... Q4 target... KPI...", who: "SFX" },
-  { src: "sources/p13-panel-02.png", slug: "SCENE 2 (2s), THE ALLEY, YEAR-END FEAST", action: "A slows down: B is helping neighbours season food with a MAGGI bottle." },
-  { src: "sources/p13-panel-04.png", slug: "SCENE 4 (2s)", action: "A reaches for powdered seasoning. B stops her with a smile.", vo: "Đừng nêm tay, thử bí quyết của tớ xem!", who: "B (V.O.)" },
-  { src: "sources/p13-panel-05.png", slug: "SCENE 5 (3s)", action: "B holds up the bottle. Pride, a sense of home.", vo: "Đây là bảo bối tớ luôn dùng, nhỏ nhưng có võ đó nha", who: "B (V.O.)" },
-  { src: "sources/p13-panel-07.png", slug: "SCENE 7 (2s)", action: "B pours MAGGI in; the pot turns into caramelised pork stew with sugarcane." },
-  { src: "sources/p13-panel-12.png", slug: "SCENE 12 (2s)", action: "Product and tagline on screen, the feast behind.", vo: "Maggi - Vạn món kho ngon, vạn điều như ý" },
-], [
-  "Year-end pressure arrives as sound before any face: office voices over a tired ride.",
-  "The product enters as a correction between friends, not a claim.",
-  "“Nhỏ nhưng có võ”: the benefit in a friend’s slang, the line people repeat.",
-  "Two pots, mirrored shots: convenience shown as variety.",
-  "The tagline pairs “kho” with a Tết wish, so the dish carries the greeting.",
-], 268, 200, quote("Research should earn a creative decision, not sit in a deck no one reopens.", "sp-quote"));
+storyPage("maggi-board", "maggi", "A burnt-out office worker meets an old friend home from abroad, who fixes her Tết cooking with one small bottle.", [
+  { k: "ÁP LỰC", en: "Pressure", range: "Scene 1", src: "sources/p13-panel-01.png", who: "SFX", line: "Deadline… Q4 target… KPI…", action: "A rides home at dusk, exhausted.", n: "Pressure arrives as sound before any face." },
+  { k: "GẶP LẠI", en: "Reunion", range: "Scenes 2–3", src: "sources/p13-panel-02.png", action: "A finds B seasoning food for the neighbours.", n: "The friend enters before the brand." },
+  { k: "BÍ QUYẾT", en: "The secret", range: "Scenes 4–6", src: "sources/p13-panel-05.png", who: "B", line: "Đừng nêm tay, thử bí quyết của tớ xem! … nhỏ nhưng có võ đó nha", action: "B stops A’s hand, holds up the bottle.", n: "The product enters as a correction between friends; the benefit in a friend’s slang." },
+  { k: "BIẾN ĐỔI", en: "Transformation", range: "Scenes 7–11", src: "sources/p13-panel-07.png", action: "Two pots, mirrored shots, two braised dishes, one shared table.", n: "Convenience shown as variety." },
+  { k: "CHÚC TẾT", en: "New Year wish", range: "Scene 12", src: "sources/p13-panel-12.png", who: "V.O.", line: "Maggi: Vạn món kho ngon, vạn điều như ý", action: "Product and tagline, the feast behind.", n: "“Kho” paired with a Tết wish: the dish carries the greeting." },
+], "Full board: 12 scenes, 30 s", "filmstrip of all 12 MAGGI storyboard scenes, the five hero panels outlined", "contain");
 
 opener({
   id: "cleaning", title: p07.title, role: p07.role,
@@ -446,20 +547,12 @@ opener({
   image: "/images/cases/p07/p07-onset.jpg",
 });
 
-boardPage("cleaning-board", "cleaning", "The script is the storyboard: 24 panels. Six shown, lines retyped.", [
-  { src: "sources/p07-panel-02.jpg", slug: "PANEL 2, LIVING ROOM", action: "A dusty, vintage room. The siblings drag through Tết chores.", vo: "Buồn quá!" },
-  { src: "sources/p07-panel-06.jpg", slug: "PANEL 6, MEDIUM CLOSE-UP", action: "D looks around, lips slightly parted.", vo: "Tết nhà mình chẳng vuiii" },
-  { src: "sources/p07-panel-10.jpg", slug: "PANEL 10, MEDIUM SHOT", action: "The Clock wakes up happily and snaps its finger.", vo: "Cleaning Frenzy time!", who: "TEXT" },
-  { src: "sources/p07-panel-11.jpg", slug: "PANEL 11, PAN UP", action: "The siblings turn into Đông Hồ characters, wide-eyed." },
-  { src: "sources/p07-panel-14.jpg", slug: "PANEL 14, FOUR FRAMES", action: "Each sibling ready to enter the game.", vo: "Game on", who: "TEXT" },
-  { src: "sources/p07-panel-24.jpg", slug: "PANEL 24, TOP DOWN", action: "The Clock nods, fading into the real board game box. Logo and CTA." },
-], [
-  "Open on the chore nobody films: the pre-Tết clean, not the reunion dinner.",
-  "Four complaints in four shots build boredom as rhythm: “Buồn quá”, “Chán quá”, “Mệt quá”, “Tết nhà mình chẳng vuiii”.",
-  "The product enters as a character: the Clock starts the game, not a pack shot.",
-  "A switch to Đông Hồ art marks the turn from chore to play.",
-  "The end card turns the character back into the real box.",
-], 268, 175, quote("A written beat means nothing until it becomes a shot.", "sp-quote"));
+storyPage("cleaning-board", "cleaning", "Three bored siblings dread the pre-Tết clean until a board game’s Clock turns every chore into a mission.", [
+  { k: "CHÁN", en: "Boredom", range: "Panels 2–6", src: "sources/p07-panel-02.jpg", line: "Buồn quá! Chán quá! Mệt quá! Tết nhà mình chẳng vuiii", action: "Siblings drag through dusty chores.", n: "Four complaints, four shots: boredom as rhythm." },
+  { k: "ĐỒNG HỒ THỨC DẬY", en: "The Clock wakes", range: "Panels 7–10", src: "sources/p07-panel-10.jpg", who: "TEXT", line: "Cleaning Frenzy time!", action: "A finds the box; the Clock wakes and snaps its fingers.", n: "The product enters as a character, not a pack shot." },
+  { k: "VÀO GAME", en: "Into the game", range: "Panels 11–20", src: "sources/p07-panel-11.jpg", who: "TEXT", line: "Game on", action: "Siblings become Đông Hồ characters; chores become timed missions.", n: "The art style switch marks chore to play." },
+  { k: "TẾT VỀ", en: "Tết arrives", range: "Panels 21–24", src: "sources/p07-panel-24.jpg", action: "Fireworks, grandparents at the door, the Clock nods into the real box.", n: "The character turns back into the product." },
+], "Full board: 24 panels, 30 to 45 s", "filmstrip of all 24 Cleaning Frenzy panels, the four hero panels outlined", "contain");
 
 opener({
   id: "buv", title: p05.title, role: p05.role,
@@ -468,20 +561,13 @@ opener({
   image: REAL_IMAGES.P05.src, fit: "pad",
 });
 
-boardPage("buv-board", "buv", "The script is the storyboard: 21 scenes. Six shown, lines retyped.", [
-  { src: "sources/p05-panel-01.jpg", slug: "SCENE 1 (5s), CLASSROOM", action: "A sits in class, tense. VR news pops up around him. SFX: clock ticking.", vo: "The Industrial Revolution 5.0 are landing…" },
-  { src: "sources/p05-panel-03.jpg", slug: "SCENE 3 (4s), EXTREME CLOSE-UP", action: "The tsunami wave reflected in A’s eyes splits in half.", vo: "… and offer more opportunities than ever before…" },
-  { src: "sources/p05-panel-04.jpg", slug: "SCENE 4 (3s), PROFILE", action: "A, hesitating, touches the water wall. Match cut to scene 5.", vo: "It’s time for you to catch the futuristic wave…" },
-  { src: "sources/p05-panel-11.jpg", slug: "SCENE 11 (1.5s), OVERHEAD", action: "A’s hand opens the lab door.", vo: "We open up for the new future." },
-  { src: "sources/p05-panel-14.jpg", slug: "SCENE 14 (6s), SCREEN IN SCREEN", action: "A satellite signals data waves; a giant hand reaches to grab it.", vo: "And innovate both the systems and your own capabilities." },
-  { src: "sources/p05-panel-16.jpg", slug: "SCENE 16 (6s), COWBOY SHOT", action: "On stage, A directs the VR waves with both hands.", vo: "The future of leading the futuristic wave." },
-], [
-  "A ticking clock under scene 1 sets pressure before any line is spoken.",
-  "One V.O. sentence breaks across shots, so the line builds like the wave.",
-  "The touch in scene 4 is the turn: fear becomes a choice.",
-  "Hands carry the arc: touching the wave, opening the door, reaching for the satellite.",
-  "The wave returns at the end as something he conducts.",
-], 268, 152, quote("Written to survive a pitch room, not just look good on a page.", "sp-quote"));
+storyPage("buv-board", "buv", "A high-school student sees the future as a tsunami, touches it, and learns to conduct it.", [
+  { k: "SỢ HÃI", en: "Fear", range: "Scenes 1–4", src: "sources/p05-panel-04.jpg", who: "V.O.", line: "It’s time for you to catch the futuristic wave…", action: "Ticking clock; a wave splits in his eyes; he touches the water wall.", n: "The touch is the turn: fear becomes a choice." },
+  { k: "BƯỚC VÀO", en: "Enter", range: "Scenes 5–10", src: "sources/p05-panel-06.jpg", who: "V.O.", line: "We empower students… to conquer this surge", action: "Classes, peers, light bulbs merging.", n: "Ideas shown as light, not lectures." },
+  { k: "MỞ CỬA", en: "Open", range: "Scenes 11–14", src: "sources/p05-panel-11.jpg", who: "V.O.", line: "We open up for the new future.", action: "His hand opens the lab door; he reaches for a satellite.", n: "Hands carry the arc." },
+  { k: "DẪN SÓNG", en: "Lead", range: "Scenes 15–18", src: "sources/p05-panel-16.jpg", who: "V.O.", line: "The future of leading the futuristic wave.", action: "On stage, he conducts the data waves.", n: "The wave returns as something he controls." },
+  { k: "TRỞ VỀ", en: "Return", range: "Scenes 19–21", src: "sources/p05-panel-20.jpg", who: "V.O.", line: "It’s time, to lead the wave of future innovation.", action: "Back in his old classroom, he submits his application.", n: "The story ends where it began, changed." },
+], "Full board: 21 scenes in 5 clusters, 1:32", "filmstrip of all 21 BUV storyboard scenes, the five hero panels outlined", "cover");
 
 /* ================================================================== */
 /* Ch.4 Experience                                                     */
@@ -526,8 +612,8 @@ const p20 = byId.P20, p31 = byId.P31, p25 = byId.P25;
 current = pages.length + 1;
 const RESEARCH: { id: string; p: P; title: string; status: Status; src: string; line: string }[] = [
   { id: "tresemme", p: p20, title: "TRESemmé Vietnam", status: "Academic brief", src: REAL_IMAGES.P20.thumb ?? REAL_IMAGES.P20.src, line: frame("Audience research that found the story angle: “Step up your hair game at home”.") },
-  { id: "belocal", p: p31, title: "Be Local", status: "Academic brief", src: beLocal.images.workflow, line: frame("A seven-person venture held together by one workflow, the scaffolding a writers’ room runs on.") },
-  { id: "empacts", p: p25, title: "EMPACTS", status: "Produced", src: "/images/cases/p25/p25-event.jpg", line: frame("A 54-member community for social enterprise that had to explain itself in public.") },
+  { id: "belocal", p: p31, title: "Be Local", status: "Academic brief", src: beLocal.images.workflow, line: "A community-tourism venture in Hà Giang, planned to share local culture without selling it." },
+  { id: "empacts", p: p25, title: "EMPACTS", status: "Founded", src: "/images/cases/p25/p25-event.jpg", line: frame("A 54-member community for social enterprise that had to explain itself in public.") },
 ];
 page("research", "Research behind the writing", "bone", () => `
 <h2 class="page-title">Research behind the writing</h2>
@@ -547,11 +633,12 @@ const groups = CATEGORY_ORDER.map((c) => ({
     .sort((x: P, y: P) => Number(!!CASE_ANCHOR[y.id]) - Number(!!CASE_ANCHOR[x.id]) || yearNum(y.year) - yearNum(x.year)),
 })).filter((g) => g.items.length);
 const thumbOf = (p: P) => { const im = REAL_IMAGES[p.id]; return im ? im.poster ?? im.thumb : null; };
+const ROLE_OF: Record<string, string> = { P35: "Creative Lead & Format Developer", P01: "Script writer", P07: "Production director & script writer", P13: "Researcher, scriptwriter & storyboard", P03: "Scriptwriter", P05: "Lead creative", P02: "Sole script writer; co-director & co-editor", P22: "Head Organiser", P25: "Founder & Vice-President", P31: "Project Manager", P20: "Researcher & media planner" };
 const card = (p: P, tw: number, th: number) => {
   const t = thumbOf(p);
   const linked = CASE_ANCHOR[p.id];
   const inner = `${t ? img(t, `card-${p.id.toLowerCase()}`, tw, th, "cover", p.title) : `<span class="plate" style="width:${tw}px;height:${th}px"><img src="canva-assets/star-bone.png" width="24" height="24" alt=""></span>`}
-    <span class="card-text"><span class="card-title">${esc(p.title)}</span>${linked ? `<span class="card-go">See page %%PAGE:${linked}%% →</span>` : `<span class="card-role">${esc(p.role)}</span>`}<span class="card-meta">${esc(p.year)}</span></span>`;
+    <span class="card-text"><span class="card-title">${esc(p.title)}</span><span class="card-role">${esc(ROLE_OF[p.id] ?? p.role)}</span><span class="card-meta">${esc(p.year)}</span>${linked ? `<span class="card-go">See page %%PAGE:${linked}%% →</span>` : ""}</span>`;
   return `<div class="card">${linked ? a(linked, inner, "card-link") : `<div class="card-link">${inner}</div>`}</div>`;
 };
 const catBar = (on: string[]) => `<p class="cat-bar">${groups.map((g) => `<span class="${on.includes(g.cat) ? "on" : ""}">${esc(g.cat)} <sup>${g.items.length}</sup></span>`).join("")}</p>`;
@@ -618,5 +705,5 @@ const html = `<!doctype html>
 ${body}
 </body></html>`;
 writeFileSync(join(HERE, "print.html"), html);
-writeFileSync(join(HERE, "build-data.json"), JSON.stringify({ anchors, outline, links, todos: TODOS, framing: FRAMING, interview: INTERVIEW, notes: NOTES, manifest, pages: pages.map((p) => ({ n: p.n, id: p.id, section: p.section })) }, null, 2));
+writeFileSync(join(HERE, "build-data.json"), JSON.stringify({ anchors, outline, links, todos: TODOS, framing: FRAMING, interview: INTERVIEW, notes: NOTES, placeholders: PLACEHOLDERS, heroes: HEROES, manifest, pages: pages.map((p) => ({ n: p.n, id: p.id, section: p.section })) }, null, 2));
 console.log(`pages: ${pages.length}, images: ${manifest.length}, todos: ${TODOS.length}`);
