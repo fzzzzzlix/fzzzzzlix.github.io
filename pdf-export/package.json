@@ -1,0 +1,13 @@
+{
+  "name": "felix-portfolio-pdf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "tsx generate.mts",
+    "build": "tsx generate.mts && node build.mjs && python3 postprocess.py"
+  },
+  "devDependencies": {
+    "pagedjs": "^0.4.3",
+    "tsx": "^4.23.15"
+  }
+}
