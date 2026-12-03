@@ -58,6 +58,10 @@ const frame = (text: string) => {
   return md(text);
 };
 
+/* Text taken from the owner's written challenge and interview answers (Dec 2026). Listed in the report. */
+const INTERVIEW: { page: number; text: string }[] = [];
+const said = (text: string) => { INTERVIEW.push({ page: current, text }); return md(text); };
+
 /* QNH treatment (source-materials) */
 const QNH_MD = readFileSync(join(ROOT, "source-materials/felix-portfolio-github-baseline-2026-08-07/content/qnh-case-study.md"), "utf8");
 const qnhBeat = (id: string) => {
@@ -235,12 +239,6 @@ function seamHero(o: {
 </div>`, 2, o.title.replace(/\*/g, ""));
 }
 
-/* Script excerpts that still need the owner's exports */
-function excerptTodo(source: string) {
-  TODOS.push({ page: current, what: `Script excerpt: ${source}` });
-  return `<div class="script-sheet pending">${todo(`Script excerpt from ${source}. Awaiting the exported document (retyped here as live text).`)}</div>`;
-}
-
 /* ================================================================== */
 /* Ch.1 Format & Show Development                                      */
 /* ================================================================== */
@@ -339,11 +337,10 @@ page("starx-result", "Ch.1 StarX", "bone", () => `
       ${figure(starx.map01.event.gamePhotos[1].src, "scoring", 226, 226, starx.map01.event.gamePhotos[1].caption, "contain")}
       ${figure(starx.map01.event.photos[1].src, "drone", 150, 226, starx.map01.event.photos[1].caption, "cover")}
     </div>
-    ${todo("Recap video keyframes: YouTube blocked the download here. Add 4 to 6 frames from the Map 01 recap.")}
+    ${figure("sources/p35-recap-title.jpg", "recap", 300, 169, "Title frame of the Map 01 recap video, “Khởi đầu hành trình tương lai”.", "cover")}
     <p class="url">Recap video: youtube.com/watch?v=wB1Dcjcae8s</p>
   </div>
 </div>`, 3, "Production result and reflection");
-TODOS.push({ page: anchors["starx-result"], what: "StarX: 4 to 6 keyframes from the Map 01 recap video (YouTube download blocked)" });
 
 /* --- QNH --- */
 const qnhSup = SUPPORTING_CASES.P01;
@@ -620,10 +617,11 @@ seamHero({
   rows: [
     ["Team", "27 people; RMIT Diversity & Inclusion Office, Wellbeing, Student Life, Current Media Club and independent RMIT artists"],
     ["Timeframe", `${p22.year}, RMIT Hanoi Industry and Innovation Hub`],
-    ["Outcome", "316 visits and 34,588 organic reach; both KPIs exceeded"],
+    ["Outcome", "316 visits against a 300 target, nearly 7% return rate, 34,588 organic reach"],
+    ["Build", "Six months of planning; 18 million VND raised; RMIT Wellbeing a key partner"],
   ],
   stripItems: littleMe.hero.strip,
-  extra: `<p class="step">Brief and constraints</p><p class="small-body">${md(littleMe.participation.body[0].split(". ")[0] + ".")}</p>`,
+  extra: `<p class="step">Brief and constraints</p><p class="small-body">${md(littleMe.participation.body[0].split(". ")[0] + ".")} ${said("Most students quietly avoided anything that looked like an intervention. The safe formats were safe for the organiser, not for the audience.")}</p>`,
 });
 
 /* Visitor journey in the order of the numbered floor-plan legend. */
@@ -635,14 +633,16 @@ page("littleme-structure", "Ch.4 Little Me", "bone", () => `
     ${paras(ex.body, "small-body")}
     <ol class="flow tight two">${journey.map((j) => `<li>${j}</li>`).join("")}</ol>
     <p class="muted">Order follows the numbered legend of the floor plan.</p>
-    ${excerptTodo("the Little Me wall texts and the visitor-journey copy (and the “Little Special U” booklet text)")}
+    <p class="step">Why an exhibition, not one of seven safe formats</p>
+    <p class="small-body">${said("A talk show, a webinar, a workshop, a panel, a campus booth, a coffee chat, an online campaign: all proven, all with a template. But would a student having a hard month walk up to a booth and say so? So I chose the option with no template: a self-paced exhibition where nobody ever had to say their struggle out loud.")}</p>
+    <p class="small-body">${said("The risk for the university was that an artwork might bring back a painful memory. So we built a response procedure for visitors who became emotionally affected, and checked every visitor-contributed piece before it went on display.")}</p>
   </div>
   <div class="col-media">
     ${figure(ex.floorPlanFigure.src, "floor-plan", 540, 290, ex.floorPlanFigure.caption, "contain", "doc")}
     <div class="strip six-tall">${["1", "7", "13"].map((t, i) => img(`sources/p22-jar-${t}.jpg`, `jar-${i + 1}`, 84, 149, "cover")).join("")}${["0.5", "2.8", "5.2"].map((t, i) => img(`sources/p22-setup-${t}.jpg`, `setup-${i + 1}`, 84, 149, "cover")).join("")}</div>
     <p class="caption">Left: ${md(ex.jarVideo.caption)} Right: ${md(ex.setupVideo.caption)} Three frames from each clip.</p>
   </div>
-</div>`, 3, "Structure and wall texts");
+</div>`, 3, "Structure: the visitor's story arc");
 
 page("littleme-result", "Ch.4 Little Me", "bone", () => `
 <div class="split">
@@ -650,13 +650,12 @@ page("littleme-result", "Ch.4 Little Me", "bone", () => `
     ${stepTitle("Production result", littleMe.results.title)}
     ${paras(littleMe.results.body)}
     ${stats(littleMe.results.resultsStat.items, "four")}
-    <p class="step">What held the story up</p>
-    ${paras(littleMe.leadership.body.slice(0, 1))}
-    ${todo("Reflection: a writer’s reflection on Little Me is not in the repo.")}
+    <p class="step">Reflection</p>
+    <p class="small-body">${said("On day two, a student who had visited the day before came back with a friend from outside RMIT, who technically was not allowed in. She had loved the experience so much that she wanted her friend to have it too, and she was not the only one.")}</p>
+    <p class="pull small">${said("When a space feels safe, people don’t just join. They bring others in. People do not sneak friends into something that was just okay.")}</p>
   </div>
   <div class="col-media">${figure(littleMe.leadership.teamFigure.src, "team", 520, 390, littleMe.leadership.teamFigure.caption, "cover")}</div>
 </div>`, 3, "Production result and reflection");
-TODOS.push({ page: anchors["littleme-result"], what: "Little Me: writer’s reflection paragraph" });
 
 /* ================================================================== */
 /* Supporting: Where my stories come from                              */
@@ -736,10 +735,8 @@ page("overview", "Overview", "bone", () => `
       { value: "5", label: "StarX formats and maps developed, one delivered live" },
       { value: "1st", label: "prize for audience engagement, Mùa Hạ Của Chúng Tôi (class collective)" },
     ], "stack")}
-    ${todo("Productions shipped: a count of scripts that were produced or aired is not in the repo.")}
   </div>
 </div>`, 1, "Overview");
-TODOS.push({ page: anchors.overview, what: "Overview: number of productions shipped (produced or aired scripts)" });
 
 const email = contact.channels.find((c: any) => c.kind === "Email").value;
 const linkedin = contact.channels.find((c: any) => c.kind === "LinkedIn").value;
@@ -767,7 +764,7 @@ const FIFTEEN_PATH = [
   { label: "Ch.3 MAGGI Recipe Solution", to: "maggi" },
   { label: "Ch.3 excerpt: MAGGI storyboard script", to: "maggi-storyboard" },
   { label: "Ch.4 Little Me", to: "littleme" },
-  { label: "Ch.4 excerpt: the visitor’s story arc", to: "littleme-structure" },
+  { label: "Ch.4 the visitor’s story arc", to: "littleme-structure" },
 ];
 const contentsPage = pages.find((p) => p.id === "contents")!;
 current = contentsPage.n;
@@ -817,5 +814,5 @@ const html = `<!doctype html>
 ${body}
 </body></html>`;
 writeFileSync(join(HERE, "print.html"), html);
-writeFileSync(join(HERE, "build-data.json"), JSON.stringify({ anchors, outline, links, todos: TODOS, framing: FRAMING, manifest, pages: pages.map((p) => ({ n: p.n, id: p.id, section: p.section })) }, null, 2));
+writeFileSync(join(HERE, "build-data.json"), JSON.stringify({ anchors, outline, links, todos: TODOS, framing: FRAMING, interview: INTERVIEW, manifest, pages: pages.map((p) => ({ n: p.n, id: p.id, section: p.section })) }, null, 2));
 console.log(`pages: ${pages.length}, images: ${manifest.length}, todos: ${TODOS.length}`);

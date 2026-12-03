@@ -164,7 +164,7 @@
     },
     {
       "level": 3,
-      "title": "Structure and wall texts",
+      "title": "Structure: the visitor's story arc",
       "page": 26
     },
     {
@@ -411,7 +411,7 @@
     },
     {
       "from": 4,
-      "label": "Ch.4 excerpt: the visitor’s story arc, 26",
+      "label": "Ch.4 the visitor’s story arc, 26",
       "to": "littleme-structure"
     },
     {
@@ -1395,24 +1395,7 @@
       "to": "contact"
     }
   ],
-  "todos": [
-    {
-      "page": 9,
-      "what": "StarX: 4 to 6 keyframes from the Map 01 recap video (YouTube download blocked)"
-    },
-    {
-      "page": 26,
-      "what": "Script excerpt: the Little Me wall texts and the visitor-journey copy (and the “Little Special U” booklet text)"
-    },
-    {
-      "page": 27,
-      "what": "Little Me: writer’s reflection paragraph"
-    },
-    {
-      "page": 34,
-      "what": "Overview: number of productions shipped (produced or aired scripts)"
-    }
-  ],
+  "todos": [],
   "framing": [
     {
       "page": 5,
@@ -1453,6 +1436,28 @@
     {
       "page": 34,
       "text": "I am a writer who builds the scaffolding stories run on: beat sheets, segment maps, and run-of-show."
+    }
+  ],
+  "interview": [
+    {
+      "page": 24,
+      "text": "Most students quietly avoided anything that looked like an intervention. The safe formats were safe for the organiser, not for the audience."
+    },
+    {
+      "page": 26,
+      "text": "A talk show, a webinar, a workshop, a panel, a campus booth, a coffee chat, an online campaign: all proven, all with a template. But would a student having a hard month walk up to a booth and say so? So I chose the option with no template: a self-paced exhibition where nobody ever had to say their struggle out loud."
+    },
+    {
+      "page": 26,
+      "text": "The risk for the university was that an artwork might bring back a painful memory. So we built a response procedure for visitors who became emotionally affected, and checked every visitor-contributed piece before it went on display."
+    },
+    {
+      "page": 27,
+      "text": "On day two, a student who had visited the day before came back with a friend from outside RMIT, who technically was not allowed in. She had loved the experience so much that she wanted her friend to have it too, and she was not the only one."
+    },
+    {
+      "page": 27,
+      "text": "When a space feels safe, people don’t just join. They bring others in. People do not sneak friends into something that was just okay."
     }
   ],
   "manifest": [
@@ -1503,6 +1508,12 @@
       "page": 9,
       "slot": "drone",
       "source": "/images/cases/p35/p35-map01-drone.jpg"
+    },
+    {
+      "file": "p09-recap.jpg",
+      "page": 9,
+      "slot": "recap",
+      "source": "sources/p35-recap-title.jpg"
     },
     {
       "file": "p10-hero.jpg",

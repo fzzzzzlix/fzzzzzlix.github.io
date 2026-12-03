@@ -1,18 +1,14 @@
 # Portfolio PDF report
 
 - Pages: 35
-- File: Felix_Phan_Portfolio_final.pdf, 6.4 MB
+- File: Felix_Phan_Portfolio_final.pdf, 6.5 MB
 - Bookmarks: 34
 - External link annotations: 0
 - Internal links: 237
-- Images placed: 69 (canva-assets/, named p<page>-<slot>)
+- Images placed: 70 (canva-assets/, named p<page>-<slot>)
 
 ## [TODO] gaps
 
-- Page 9: StarX: 4 to 6 keyframes from the Map 01 recap video (YouTube download blocked)
-- Page 26: Script excerpt: the Little Me wall texts and the visitor-journey copy (and the “Little Special U” booklet text)
-- Page 27: Little Me: writer’s reflection paragraph
-- Page 34: Overview: number of productions shipped (produced or aired scripts)
 
 ## Lines written for this PDF (not in the repo), for review
 
@@ -26,6 +22,14 @@
 - Page 30: Structure before story: a seven-person venture plan held together by one workflow, the same scaffolding a writers’ room runs on.
 - Page 31: Building a community and its narrative: an organisation of 54 members, six departments, and 21 roles that had to explain itself in public.
 - Page 34: I am a writer who builds the scaffolding stories run on: beat sheets, segment maps, and run-of-show.
+
+## Lines taken from your written challenge and interview answers
+
+- Page 24: Most students quietly avoided anything that looked like an intervention. The safe formats were safe for the organiser, not for the audience.
+- Page 26: A talk show, a webinar, a workshop, a panel, a campus booth, a coffee chat, an online campaign: all proven, all with a template. But would a student having a hard month walk up to a booth and say so? So I chose the option with no template: a self-paced exhibition where nobody ever had to say their struggle out loud.
+- Page 26: The risk for the university was that an artwork might bring back a painful memory. So we built a response procedure for visitors who became emotionally affected, and checked every visitor-contributed piece before it went on display.
+- Page 27: On day two, a student who had visited the day before came back with a friend from outside RMIT, who technically was not allowed in. She had loved the experience so much that she wanted her friend to have it too, and she was not the only one.
+- Page 27: When a space feels safe, people don’t just join. They bring others in. People do not sneak friends into something that was just okay.
 
 ## Internal links to re-create in Canva
 
@@ -73,7 +77,7 @@ Nav bar on every page: Home → p1, Featured → p4, All Work → p32, About →
 | 4 (Featured) | Ch.3 MAGGI Recipe Solution, 19 | 19 |
 | 4 (Featured) | Ch.3 excerpt: MAGGI storyboard script, 20 | 20 |
 | 4 (Featured) | Ch.4 Little Me, 25 | 25 |
-| 4 (Featured) | Ch.4 excerpt: the visitor’s story arc, 26 | 26 |
+| 4 (Featured) | Ch.4 the visitor’s story arc, 26 | 26 |
 | 4 (Featured) | About, 2 | 2 |
 | 4 (Featured) | Core skills, 3 | 3 |
 | 4 (Featured) | Ch.1 Format &amp; Show Development, 5 | 5 |

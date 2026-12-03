@@ -21,6 +21,8 @@ out = [
 out += [f"- Page {t['page']}: {t['what']}" for t in data["todos"]]
 out += ["", "## Lines written for this PDF (not in the repo), for review", ""]
 out += [f"- Page {f['page']}: {f['text']}" for f in data["framing"]]
+out += ["", "## Lines taken from your written challenge and interview answers", ""]
+out += [f"- Page {f['page']}: {f['text']}" for f in data.get("interview", [])]
 out += ["", "## Internal links to re-create in Canva", "",
         "Nav bar on every page: Home → p" + str(A["cover"]) + ", Featured → p" + str(A["contents"]) +
         ", All Work → p" + str(A["archive"]) + ", About → p" + str(A["about"]) + ", Contact → p" + str(A["contact"]) + ".", "",
